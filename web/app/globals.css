@@ -1,18 +1,33 @@
 @import "tailwindcss";
 
+/*
+ * Sistema visual inspirado en la referencia Peak Design (Refero): lienzo blanco, paneles casi negros a sangre,
+ * serif editorial de un solo peso para titulares, sans condensada en mayúsculas para etiquetas,
+ * radios 4/8 px, sin sombras, rojo solo como acento único.
+ */
 @theme {
-  --color-balcon: #1d3f8f;
-  --color-balcon-hondo: #142d68;
-  --color-fachada: #f2c230;
-  --color-fachada-suave: #fbe9a6;
-  --color-adobe: #8a5a3b;
-  --color-tinta: #1a1d29;
-  --color-niebla: #eef2fa;
-  --color-linea: #d6dcea;
-  --color-exito: #1f7a4d;
-  --color-alerta: #b3261e;
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --radius-teja: 0.375rem;
+  --color-carbon: #1a211e;
+  --color-obsidiana: #0c0c0c;
+  --color-niebla: #eef1f0;
+  --color-bruma: #e0e0e0;
+  --color-grafito: #606562;
+  --color-ceniza: #cccfcd;
+  --color-pizarra: #363537;
+  --color-peltre: #4e4e4e;
+  --color-brasa: #cc2e39;
+  --color-exito: #2f6b4f;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-etiqueta: var(--font-condensada), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  --ease-salida: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrada: cubic-bezier(0.4, 0, 1, 1);
 }
 
 html {
@@ -21,47 +36,198 @@ html {
 
 body {
   background: #ffffff;
-  color: var(--color-tinta);
+  color: var(--color-carbon);
   font-family: var(--font-sans);
-  font-optical-sizing: auto;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-fachada);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-carbon);
+  outline-offset: 3px;
+}
+.sobre-oscuro :focus-visible {
+  outline-color: #ffffff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+/* Voz de etiqueta: condensada, mayúsculas, tracking positivo. Solo para navegación, botones y antetítulos. */
+@utility etiqueta {
+  font-family: var(--font-etiqueta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+  line-height: 1.1;
+}
+
+/* Titulares de exhibición: serif, un solo peso, tracking cerrado. Nunca por debajo de 40 px. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+/* Botones: rectángulos de contraste, radio 4 px, sin sombra ni elevación. */
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding: 0.8rem 1.25rem;
+  font-family: var(--font-etiqueta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.057em;
+  line-height: 1.1;
+  transition: opacity 120ms var(--ease-salida), background-color 120ms var(--ease-salida), color 120ms var(--ease-salida);
+  &:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
 }
 
-.friso {
-  background-color: var(--color-adobe);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpath fill='%23b07a52' d='M0 16V12h4V8h4V4h4V0h8v4h4v4h4v4h4v4h-4v-4h-4V8h-4V4h-8v4H8v4H4v4z'/%3E%3Crect x='14' y='8' width='4' height='4' fill='%23f2c230'/%3E%3C/svg%3E");
-  background-size: 32px 16px;
-  background-repeat: repeat-x;
+@utility campo {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--color-ceniza);
+  background: var(--color-niebla);
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
+  transition: border-color 120ms var(--ease-salida), background-color 120ms var(--ease-salida);
+  &::placeholder {
+    color: var(--color-grafito);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-carbon);
+    background: #ffffff;
+  }
+}
+
+/* ——— Movimiento ——— */
+
+/* Entrada del hero: cada línea del titular sube desde su máscara, una sola vez. */
+@keyframes subir-linea {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.linea-mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.linea-mascara > span {
+  display: block;
+  animation: subir-linea 900ms var(--ease-salida) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
 }
 
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+.aparecer {
+  animation: aparecer 600ms var(--ease-salida) both;
+  animation-delay: var(--d, 0ms);
+}
 
+/* Progreso del pedido: cada tramo se llena en secuencia. */
+@keyframes llenar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.llenar {
+  animation: llenar 600ms var(--ease-salida) both;
+}
+
+/* Panel de chat: cajón lateral que entra desde la derecha. */
+@keyframes cajon {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
 .panel-chat {
-  animation: aparecer 180ms ease-out;
-  transform-origin: bottom right;
+  animation: cajon 280ms var(--ease-salida);
+}
+@keyframes velo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.velo {
+  animation: velo 240ms var(--ease-salida);
+}
+
+@keyframes barrido {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+/* Mensajes nuevos del chat. */
+.burbuja {
+  animation: aparecer 220ms var(--ease-salida) both;
 }
 
 @keyframes pulso {
-  0%, 100% { opacity: 0.35; }
+  0%, 100% { opacity: 0.3; }
   50% { opacity: 1; }
 }
-
 .escribiendo span {
   animation: pulso 1.2s infinite;
 }
 .escribiendo span:nth-child(2) { animation-delay: 0.2s; }
 .escribiendo span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Cursor de la demostración del hero. */
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+/* Barra de anuncios: rota mensajes con un fundido corto. */
+@keyframes anuncio {
+  0% { opacity: 0; transform: translateY(6px); }
+  8%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+.anuncio {
+  animation: anuncio 4.5s var(--ease-salida) both;
+}
+
+/* Revelado al hacer scroll, sin JS de animación: solo se aplica con soporte de scroll-driven animations. */
+@supports (animation-timeline: view()) {
+  .revelar {
+    animation: aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .revelar {
+    animation: none !important;
+  }
+}

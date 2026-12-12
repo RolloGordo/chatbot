@@ -2,7 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 
-export type LineaCarrito = { slug: string; name: string; price: string; qty: number };
+import type { Categoria } from "./api";
+
+export type LineaCarrito = { slug: string; name: string; price: string; qty: number; category?: Categoria };
 const CLAVE = "cf_cart";
 const oyentes = new Set<() => void>();
 let cache: LineaCarrito[] | null = null;
@@ -40,13 +42,13 @@ export function useCarrito() {
     lineas,
     total,
     unidades,
-    agregar(p: { slug: string; name: string; price: string }, qty = 1) {
+    agregar(p: { slug: string; name: string; price: string; category?: Categoria }, qty = 1) {
       const actual = leer();
       const i = actual.findIndex((l) => l.slug === p.slug);
       escribir(
         i >= 0
           ? actual.map((l, j) => (j === i ? { ...l, qty: Math.min(10, l.qty + qty) } : l))
-          : [...actual, { ...p, qty }],
+          : [...actual, { slug: p.slug, name: p.name, price: p.price, category: p.category, qty }],
       );
     },
     cambiar(slug: string, qty: number) {

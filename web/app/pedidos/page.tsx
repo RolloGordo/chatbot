@@ -29,46 +29,46 @@ export default function MisPedidos() {
 
   const paso = pedido ? PASOS.indexOf(pedido.status) : -1;
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12">
-      <h1 className="text-4xl font-extrabold tracking-tight [font-stretch:85%]">Mis pedidos</h1>
-      <p className="mt-3 text-lg text-tinta/80">Consulta el estado con el código de tu pedido y el correo de la compra.</p>
-      <form onSubmit={buscar} className="mt-6 grid gap-3 sm:grid-cols-[10rem_1fr_auto]">
+    <div className="mx-auto max-w-4xl px-5 py-16 md:px-10">
+      <h1 className="display text-[48px] md:text-[64px]">Mis pedidos</h1>
+      <p className="mt-4 text-[17px] text-pizarra">Consulta el estado con el código de tu pedido y el correo de la compra.</p>
+      <form onSubmit={buscar} className="mt-8 grid gap-2 sm:grid-cols-[11rem_1fr_auto]">
         <input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="CF-1007" aria-label="Código de pedido"
-          className="rounded-xl border border-linea px-3 py-2.5 uppercase focus:border-balcon focus:outline-none" />
+          className="campo font-mono uppercase" />
         <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" aria-label="Correo"
-          className="rounded-xl border border-linea px-3 py-2.5 focus:border-balcon focus:outline-none" />
-        <button className="rounded-xl bg-balcon px-6 py-2.5 font-semibold text-white hover:bg-balcon-hondo">Consultar</button>
+          className="campo" />
+        <button className="boton bg-carbon text-[15px] text-white">Consultar</button>
       </form>
-      {error && <p role="alert" className="mt-5 text-alerta">{error}</p>}
+      {error && <p role="alert" className="mt-5 text-brasa">{error}</p>}
       {pedido && (
-        <section className="mt-8 rounded-2xl ring-1 ring-linea" aria-label={`Pedido ${pedido.code}`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-linea p-5">
-            <h2 className="text-2xl font-bold">{pedido.code}</h2>
-            <span className={`rounded-full px-3 py-1 text-sm font-semibold ${pedido.status === "cancelado" ? "bg-[#fbe4e2] text-alerta" : "bg-fachada-suave text-adobe"}`}>
+        <section className="aparecer mt-10 rounded-lg border border-bruma" aria-label={`Pedido ${pedido.code}`}>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-bruma p-6">
+            <h2 className="font-mono text-[24px]">{pedido.code}</h2>
+            <span className={`etiqueta rounded-full px-3 py-1 text-[13px] ${pedido.status === "cancelado" ? "bg-brasa text-white" : "bg-carbon text-white"}`}>
               {ESTADOS[pedido.status]}
             </span>
           </div>
           {pedido.status !== "cancelado" && pedido.status !== "pendiente" && (
-            <ol className="grid grid-cols-4 gap-2 p-5 text-center text-sm">
+            <ol className="grid grid-cols-4 gap-2 px-6 pt-6 text-[13px]">
               {PASOS.map((s, i) => (
-                <li key={s} className={i <= paso ? "font-semibold text-balcon" : "text-tinta/50"}>
-                  <span className={`mx-auto mb-2 block h-1.5 rounded-full ${i <= paso ? "bg-balcon" : "bg-linea"}`} />
+                <li key={s} className={`etiqueta ${i <= paso ? "text-carbon" : "text-grafito/60"}`}>
+                  <span className="mb-2.5 block h-0.5 overflow-hidden bg-bruma">{i <= paso && <span className="llenar block h-full origin-left bg-carbon" style={{ animationDelay: `${i * 140 + 150}ms` }} />}</span>
                   {ESTADOS[s]}
                 </li>
               ))}
             </ol>
           )}
-          <div className="space-y-1 px-5 pb-5">
+          <div className="space-y-1 p-6 text-[15px]">
             {pedido.items.map((it) => (
               <p key={it.name}>{it.qty} × {it.name}</p>
             ))}
-            <p className="pt-2 font-bold">Total {soles(pedido.total)}</p>
+            <p className="pt-3 font-mono">Total {soles(pedido.total)}</p>
             {pedido.eta && pedido.status !== "entregado" && <p>Entrega estimada: {fecha(pedido.eta)}</p>}
             {pedido.delivered_at && <p>Entregado el {fecha(pedido.delivered_at)}</p>}
           </div>
-          <div className="border-t border-linea p-5">
+          <div className="border-t border-bruma p-6">
             <button onClick={() => abrir(`Tengo una consulta sobre mi pedido ${pedido.code}, mi correo es ${email.trim()}`)}
-              className="font-semibold text-balcon underline underline-offset-4">
+              className="etiqueta text-[14px] underline underline-offset-4">
               Consultar este pedido con Fácil
             </button>
           </div>

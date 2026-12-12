@@ -6,13 +6,16 @@ import { Suspense } from "react";
 
 import { useCarrito } from "@/lib/cart";
 
+import { useChat } from "./chat/ChatContext";
+
 const NAV = [
   { href: "/", label: "Catálogo" },
   { href: "/pedidos", label: "Mis pedidos" },
   { href: "/proyecto", label: "Cómo funciona" },
 ];
 
-const CLASE = "rounded-md px-3 py-1.5 text-[0.95rem] hover:bg-niebla aria-[current=page]:font-semibold aria-[current=page]:text-balcon";
+const CLASE =
+  "etiqueta relative py-2 text-[15px] text-pizarra transition-colors hover:text-black after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-black after:transition-transform after:duration-200 hover:after:scale-x-100 aria-[current=page]:text-black aria-[current=page]:after:scale-x-100";
 
 function Enlaces({ actual }: { actual?: string }) {
   return NAV.map((n) => (
@@ -26,33 +29,60 @@ function EnlacesActivos() {
   return <Enlaces actual={usePathname()} />;
 }
 
+function Marca() {
+  return (
+    <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="CompraFácil Trujillo, inicio">
+      {/* Monograma: dos trazos que forman una ventana de balcón y una C. */}
+      <svg viewBox="0 0 40 24" className="h-6 w-10" aria-hidden>
+        <path d="M2 22V11a9 9 0 0 1 18 0v11M11 3v19M2 14h18" fill="none" stroke="currentColor" strokeWidth="2.2" />
+        <path d="M38 6.5A9 9 0 1 0 38 17.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+      </svg>
+      <span className="text-[19px] font-semibold tracking-[-0.02em]">CompraFácil</span>
+    </Link>
+  );
+}
+
 function ContadorCarrito() {
   const { unidades } = useCarrito();
-  return <span className="grid min-w-6 place-items-center rounded-full bg-fachada px-1.5 text-sm font-bold">{unidades}</span>;
+  return (
+    <span key={unidades} className="aparecer grid min-w-5 place-items-center rounded-full bg-black px-1.5 font-mono text-[12px] leading-5 text-white">
+      {unidades}
+    </span>
+  );
 }
 
 export function Header() {
+  const { abrir } = useChat();
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-5 py-3">
-        <Link href="/" className="flex items-baseline gap-1.5 text-balcon">
-          <span className="text-2xl font-extrabold tracking-tight [font-stretch:85%]">CompraFácil</span>
-          <span className="text-sm font-medium text-adobe">Trujillo</span>
-        </Link>
-        <Link
-          href="/carrito"
-          className="order-2 ml-auto flex items-center gap-2 rounded-full border border-linea px-4 py-1.5 text-[0.95rem] font-medium hover:border-balcon sm:order-3"
-        >
-          Carrito
-          <ContadorCarrito />
-        </Link>
-        <nav className="order-3 -mx-3 flex w-full gap-1 overflow-x-auto sm:order-2 sm:mx-0 sm:w-auto" aria-label="Principal">
+    <header className="sticky top-0 z-30 border-b border-bruma bg-white">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-8 px-5 md:px-10">
+        <Marca />
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Principal">
           <Suspense fallback={<Enlaces />}>
             <EnlacesActivos />
           </Suspense>
         </nav>
+        <button
+          type="button"
+          onClick={() => abrir()}
+          className="ml-auto hidden h-10 max-w-md flex-1 items-center gap-2.5 rounded-sm border border-ceniza bg-niebla px-3 text-left text-[14px] text-grafito transition-colors hover:border-carbon lg:flex"
+        >
+          <svg viewBox="0 0 16 16" className="size-4 shrink-0" aria-hidden>
+            <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <path d="m11 11 3.5 3.5" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          Pregunta por un pedido, un reembolso o un producto
+        </button>
+        <Link href="/carrito" className="etiqueta ml-auto flex items-center gap-2 py-2 text-[15px] lg:ml-0">
+          Carrito
+          <ContadorCarrito />
+        </Link>
       </div>
-      <div className="friso h-2" aria-hidden />
+      <nav className="flex gap-6 overflow-x-auto border-t border-bruma px-5 md:hidden" aria-label="Principal móvil">
+        <Suspense fallback={<Enlaces />}>
+          <EnlacesActivos />
+        </Suspense>
+      </nav>
     </header>
   );
 }

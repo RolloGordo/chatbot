@@ -17,15 +17,16 @@ export default function Checkout() {
 
   if (estado?.tipo === "ok")
     return (
-      <div className="mx-auto max-w-2xl px-5 py-16">
-        <h1 className="text-4xl font-extrabold tracking-tight [font-stretch:85%]">Pedido confirmado</h1>
-        <p className="mt-4 text-lg">
-          Tu código de pedido es <strong className="text-balcon" data-testid="codigo-pedido">{estado.code}</strong>. Lo
+      <div className="mx-auto max-w-2xl px-5 py-20 md:px-10">
+        <p className="etiqueta aparecer text-[14px] text-grafito">Pedido registrado</p>
+        <h1 className="display mt-4 text-[48px] md:text-[64px]">Gracias por tu compra.</h1>
+        <p className="mt-6 text-[17px] leading-relaxed">
+          Tu código de pedido es <strong className="font-mono font-normal" data-testid="codigo-pedido">{estado.code}</strong>. Lo
           prepararemos en 1 a 2 días hábiles.
         </p>
         <button
           onClick={() => abrir(`¿Cuál es el estado de mi pedido ${estado.code}? Mi correo es ${estado.email}`)}
-          className="mt-6 rounded-xl bg-balcon px-6 py-3 font-semibold text-white hover:bg-balcon-hondo"
+          className="boton mt-8 bg-carbon text-[15px] text-white"
         >
           Preguntarle a Fácil por mi pedido
         </button>
@@ -34,8 +35,9 @@ export default function Checkout() {
 
   if (!lineas.length)
     return (
-      <div className="mx-auto max-w-2xl px-5 py-16 text-lg">
-        No hay productos para pagar. <Link href="/" className="font-semibold text-balcon underline">Volver al catálogo</Link>
+      <div className="mx-auto max-w-2xl px-5 py-20 md:px-10">
+        <p className="text-[17px] text-pizarra">No hay productos para pagar.</p>
+        <Link href="/" className="boton mt-6 bg-carbon text-[15px] text-white">Volver al catálogo</Link>
       </div>
     );
 
@@ -54,41 +56,41 @@ export default function Checkout() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-[1fr_20rem]">
-      <form onSubmit={pagar} className="space-y-5">
-        <h1 className="text-4xl font-extrabold tracking-tight [font-stretch:85%]">Pagar</h1>
-        <p className="rounded-lg bg-fachada-suave px-4 py-3 text-sm">
+    <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10">
+      <form onSubmit={pagar} className="space-y-6">
+        <h1 className="display text-[48px] md:text-[64px]">Pagar</h1>
+        <p className="rounded-sm border-l-2 border-carbon bg-niebla px-4 py-3 text-[14px]">
           Es una tienda de demostración: no se cobra nada. El pedido se registra como pagado.
         </p>
         <label className="block">
-          <span className="font-medium">Nombre completo</span>
+          <span className="etiqueta text-[14px]">Nombre completo</span>
           <input required minLength={2} maxLength={80} value={nombre} onChange={(e) => setNombre(e.target.value)}
-            autoComplete="name" className="mt-1 w-full rounded-xl border border-linea px-3 py-2.5 focus:border-balcon focus:outline-none" />
+            autoComplete="name" className="campo mt-2" />
         </label>
         <label className="block">
-          <span className="font-medium">Correo electrónico</span>
+          <span className="etiqueta text-[14px]">Correo electrónico</span>
           <input required type="email" maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email" className="mt-1 w-full rounded-xl border border-linea px-3 py-2.5 focus:border-balcon focus:outline-none" />
-          <span className="mt-1 block text-sm text-tinta/70">Con este correo y tu código podrás consultar el pedido.</span>
+            autoComplete="email" className="campo mt-2" />
+          <span className="mt-2 block text-[14px] text-grafito">Con este correo y tu código podrás consultar el pedido.</span>
         </label>
-        {estado?.tipo === "error" && <p role="alert" className="text-alerta">{estado.msg}</p>}
-        <button disabled={enviando} className="w-full rounded-xl bg-fachada py-3.5 text-lg font-semibold hover:brightness-95 disabled:opacity-50">
+        {estado?.tipo === "error" && <p role="alert" className="text-brasa">{estado.msg}</p>}
+        <button disabled={enviando} className="boton w-full bg-carbon py-4 text-[16px] text-white">
           {enviando ? "Registrando pedido…" : `Confirmar pedido por ${soles(total)}`}
         </button>
       </form>
-      <aside className="h-fit rounded-2xl bg-niebla p-5">
-        <h2 className="font-bold">Resumen</h2>
-        <ul className="mt-3 space-y-2 text-sm">
+      <aside className="h-fit rounded-lg bg-niebla p-6 md:sticky md:top-24">
+        <h2 className="etiqueta text-[15px]">Resumen</h2>
+        <ul className="mt-4 space-y-3 text-[14px]">
           {lineas.map((l) => (
             <li key={l.slug} className="flex justify-between gap-3">
               <span>{l.qty} × {l.name}</span>
-              <span>{soles(Number(l.price) * l.qty)}</span>
+              <span className="font-mono">{soles(Number(l.price) * l.qty)}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex justify-between border-t border-linea pt-3 font-bold">
-          <span>Total</span>
-          <span>{soles(total)}</span>
+        <p className="mt-5 flex justify-between border-t border-ceniza pt-4">
+          <span className="etiqueta text-[15px]">Total</span>
+          <span className="font-mono text-[18px]">{soles(total)}</span>
         </p>
       </aside>
     </div>
