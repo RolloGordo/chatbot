@@ -3,8 +3,7 @@
 Universidad Privada Antenor Orrego · Modelos Generativos de IA · Grupo 06 · Trujillo, 2026
 
 > Este informe actualiza el documento inicial del proyecto con lo que se implementó: fine-tuning con QLoRA,
-> despliegue web completo y evaluación comparativa. Las cifras marcadas con ⟨…⟩ se completan con
-> `training/results/` al terminar el entrenamiento.
+> despliegue web completo y evaluación comparativa. Las cifras provienen de `training/results/`.
 
 ## 1. Caso y problema
 CompraFácil Trujillo es una tienda virtual ficticia de productos para el hogar. Su equipo de atención recibe
@@ -47,8 +46,25 @@ para seguir instrucciones) porque cabe en una GPU T4 con QLoRA y sirve con baja 
 Los pesos base se cargan en 4 bits (NF4) y se entrenan adaptadores LoRA de rango 16 (α = 32) en todas las
 proyecciones de atención y MLP. La pérdida se calcula solo sobre los tokens de las respuestas del asistente.
 Hiperparámetros: lr 2·10⁻⁴ con coseno y 5 % de warmup, batch efectivo 16, 2 épocas, secuencia máxima 1.536 y
-semilla 42. Se entrenó en Google Colab con una T4 durante ⟨minutos⟩ min, con un pico de VRAM de ⟨GB⟩ GB.
-Pérdida final: train ⟨…⟩, validación ⟨…⟩. Las curvas están en W&B (⟨enlace⟩) y en `training/results/colab/`.
+semilla 42. Se entrenó en Google Colab con una T4 durante 122 min (428 pasos), con un pico de VRAM de 10,4 GB.
+Pérdida final: train 0,336 (promedio de todo el entrenamiento), validación 0,250. La pérdida de validación bajó de
+0,419 (paso 50) a 0,250 (paso 428) sin repuntar, por lo que no hay señales de sobreajuste. Las curvas están en W&B
+(https://forge.coreweave.com/wandb/rollogordo-antenor-orrego-private-university/comprafacil-qlora/runs/2hdan9eq) y en
+`training/results/colab/curva_perdida.png`. El modelo fusionado, el adaptador LoRA y el GGUF Q4_K_M están publicados
+en Hugging Face (`FabrizzioSV/qwen3-4b-comprafacil-es`, `-lora` y `-GGUF`).
+
+**Dos hallazgos al desplegar el modelo ajustado.**
+1. *Plantilla de chat.* La plantilla de Qwen3 usada al entrenar antepone un bloque de razonamiento vacío
+   (`<think></think>`) a cada respuesta, y el modelo aprendió a escribirlo (a veces mal, como `</tool_call>`). En
+   producción, vLLM usa una plantilla que abre la respuesta con ese bloque, idéntica a la del entrenamiento, y la
+   API elimina cualquier etiqueta suelta al inicio.
+2. *Distribución del contexto.* En el entrenamiento cada ejemplo tenía una sola política (la de su intención), casi
+   nunca ejemplos cuando había datos de la tienda y como máximo un turno previo. En producción el modelo recibía
+   además políticas recuperadas por similitud, dos ejemplos e historial completo, y respondía peor: afirmó que un
+   pedido pagado estaba "en tránsito" y repitió ese error en los turnos siguientes. Al alinear el contexto con el
+   del entrenamiento (política de la intención; sin ejemplos ni historial cuando hay datos; solo el último
+   intercambio cuando no los hay) y explicar el estado del pedido en los datos, el flujo completo de compra,
+   cancelación, reembolso y seguimiento salió correcto en producción.
 
 ## 6. Arquitectura del producto
 Ver `docs/arquitectura.md`. Resumen: Next.js (Vercel) → FastAPI (Render) → herramientas sobre Supabase, RAG con
@@ -66,7 +82,24 @@ generación (temperatura 0,3; top-p 0,9; 320 tokens):
 Métricas: ROUGE-L y BERTScore contra la referencia; juez LLM (Qwen3-30B) de 1 a 5 en comprensión, siguiente paso,
 fidelidad a los datos y tono; porcentaje de respuestas con código y estado correctos; y latencia p50/p95.
 
-⟨tabla de `training/results/eval_resumen.md`⟩
+| Configuración | ROUGE-L | BERTScore | Fidelidad (1-5) | Siguiente paso (1-5) | Datos correctos | Latencia p50 (s) |
+|---|---|---|---|---|---|---|
+| Qwen3-4B base | 0.32 | 0.75 | 4.55 | 4.83 | 99 % | 1.3 |
+| Base + 2 ejemplos Bitext | 0.53 | 0.82 | 4.8 | 4.91 | 99 % | 1.59 |
+| Ajustado QLoRA | 0.45 | 0.8 | 4.51 | 4.7 | 99 % | 1.1 |
+
+**Lectura de los resultados.** El ajuste QLoRA mejora claramente al modelo base en solapamiento con las
+respuestas de referencia (ROUGE-L 0,32 → 0,45; BERTScore 0,75 → 0,80), produce respuestas más breves
+(43 palabras en promedio frente a 55) y es el más rápido (p50 1,1 s). Sin embargo, el modelo base con dos ejemplos
+en el prompt obtiene las mejores cifras en todas las métricas de calidad (ROUGE-L 0,53; fidelidad 4,80), a cambio
+de un prompt más largo y mayor latencia (p50 1,59 s). Las tres configuraciones reproducen los datos del sistema
+correctamente en el 99 % de los casos, gracias a que el orquestador entrega esos datos de forma explícita.
+
+Conclusión honesta: con un 8 % de filas ancladas a datos reales y casi sin conversaciones de varios turnos, el
+ajuste aprendió sobre todo el estilo y la brevedad de la tienda, no a razonar mejor sobre los datos. Las
+referencias de Bitext traducidas contienen además invenciones (por ejemplo, un sitio "comprafacil.pe" con
+reseñas), que el modelo ajustado y el few-shot heredan. El siguiente paso con más retorno es ampliar los diálogos
+sintéticos de varios turnos anclados a herramientas y limpiar esas invenciones de las referencias.
 
 **Observación cualitativa previa al ajuste:** en una prueba de punta a punta, el modelo base canceló correctamente
 el pedido CF-1003, pero afirmó que "el monto será reembolsado al correo en 5 días", aunque los datos del sistema
