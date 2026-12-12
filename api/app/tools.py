@@ -10,9 +10,21 @@ from .repo import Repo
 NO_ENCONTRADO = {"found": False}
 
 
+# Explicación del estado para el modelo: evita que interprete "pagado" como "en tránsito".
+ESTADO_DETALLE = {
+    "pendiente": "esperando el pago; todavía no se prepara ni se envía",
+    "pagado": "pago recibido; todavía no se envía (se prepara en 1 a 2 días hábiles)",
+    "preparando": "en preparación en el almacén; todavía no se envía",
+    "enviado": "ya salió del almacén y está en camino",
+    "entregado": "ya fue entregado al cliente",
+    "cancelado": "cancelado; no se enviará",
+}
+
+
 def _order_view(o: Order) -> dict:
     return {
         "code": o.code, "cliente": o.customer_name.split()[0], "status": o.status,
+        "status_detalle": ESTADO_DETALLE.get(o.status, o.status),
         "total": o.total, "paid": o.paid, "created_at": o.created_at.date(),
         "eta": o.eta, "shipped_at": o.shipped_at.date() if o.shipped_at else None,
         "delivered_at": o.delivered_at.date() if o.delivered_at else None,

@@ -79,3 +79,10 @@ def test_seed_cubre_todos_los_estados(repo):
 def test_busqueda_ignora_palabras_vacias(repo):
     nombres = [p["name"] for p in tools.find_products(repo, "algo para limpiar el piso").data["products"]]
     assert nombres and not any("Olla" in n or "Sartén" in n for n in nombres)
+
+
+def test_el_pedido_trae_el_estado_explicado(repo):
+    o = tools.lookup_order(repo, "CF-1003", "demo2@comprafacil.pe").data["order"]
+    assert o["status"] == "pagado" and "todavía no se envía" in o["status_detalle"]
+    o = tools.lookup_order(repo, "CF-1007", "demo4@comprafacil.pe").data["order"]
+    assert o["status"] == "enviado" and "en camino" in o["status_detalle"]
