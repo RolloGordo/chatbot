@@ -1,0 +1,47 @@
+{
+  "n": 183,
+  "resumen": {
+    "base": {
+      "rougeL": 0.32,
+      "bertscore": 0.75,
+      "espanol": 1.0,
+      "palabras": 54.64,
+      "datos_ok": 0.99,
+      "comprension": 4.88,
+      "siguiente_paso": 4.83,
+      "fidelidad": 4.55,
+      "tono": 4.89,
+      "lat": 1.33,
+      "lat_p50": 1.3,
+      "lat_p95": 1.85
+    },
+    "base_fewshot": {
+      "rougeL": 0.53,
+      "bertscore": 0.82,
+      "espanol": 1.0,
+      "palabras": 61.07,
+      "datos_ok": 0.99,
+      "comprension": 4.95,
+      "siguiente_paso": 4.91,
+      "fidelidad": 4.8,
+      "tono": 4.97,
+      "lat": 1.57,
+      "lat_p50": 1.59,
+      "lat_p95": 2.07
+    },
+    "ajustado": {
+      "rougeL": 0.45,
+      "bertscore": 0.8,
+      "espanol": 1.0,
+      "palabras": 43.08,
+      "datos_ok": 0.99,
+      "comprension": 4.87,
+      "siguiente_paso": 4.7,
+      "fidelidad": 4.51,
+      "tono": 4.86,
+      "lat": 1.2,
+      "lat_p50": 1.1,
+      "lat_p95": 1.73
+    }
+  }
+}

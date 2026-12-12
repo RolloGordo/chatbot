@@ -99,10 +99,13 @@ def generar(modelo: str, conversaciones: list[list[dict]], n_latencia: int = 20)
 
     import vllm
 
-    llm = vllm.LLM(model=modelo, max_model_len=4096, gpu_memory_utilization=0.85)
+    ajustado = modelo.startswith("FabrizzioSV/")
+    # Tokenizador del base: el guardado en Colab usa el formato de transformers 5 (vocabulario idéntico).
+    llm = vllm.LLM(model=modelo, tokenizer="Qwen/Qwen3-4B-Instruct-2507" if ajustado else None,
+                   max_model_len=4096, gpu_memory_utilization=0.85)
     params = vllm.SamplingParams(**GEN)
     # El modelo ajustado usa la misma plantilla que en producción (bloque <think></think> vacío ya abierto).
-    plantilla = open("/root/plantilla_chat.jinja").read() if modelo.startswith("FabrizzioSV/") else None
+    plantilla = open("/root/plantilla_chat.jinja").read() if ajustado else None
     salidas = llm.chat(conversaciones, sampling_params=params, use_tqdm=False, chat_template=plantilla)
     textos = [re.sub(r"^(?:\s*</?(?:think|tool_call)>)+\s*", "", o.outputs[0].text).strip() for o in salidas]
     lat = []

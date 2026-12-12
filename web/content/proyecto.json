@@ -20,5 +20,44 @@
     "Minutos en GPU T4": "122",
     "VRAM pico (GB)": "10,4"
   },
-  "evaluacion": null
+  "evaluacion": {
+    "columnas": [
+      "Configuración",
+      "ROUGE-L",
+      "BERTScore",
+      "Fidelidad (1-5)",
+      "Siguiente paso (1-5)",
+      "Datos correctos",
+      "Latencia p50 (s)"
+    ],
+    "filas": [
+      [
+        "Qwen3-4B base",
+        0.32,
+        0.75,
+        4.55,
+        4.83,
+        "99 %",
+        1.3
+      ],
+      [
+        "Base + 2 ejemplos Bitext",
+        0.53,
+        0.82,
+        4.8,
+        4.91,
+        "99 %",
+        1.59
+      ],
+      [
+        "Ajustado QLoRA",
+        0.45,
+        0.8,
+        4.51,
+        4.7,
+        "99 %",
+        1.1
+      ]
+    ]
+  }
 }

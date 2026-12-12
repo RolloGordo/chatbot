@@ -169,3 +169,25 @@ def test_el_modelo_ve_los_datos_del_pedido_reciente(repo):
     ultimo = llm.recibidos[-1][-1]
     assert ultimo["role"] == "user" and "CF-1007" in ultimo["content"] and "demo4@comprafacil.pe" in ultimo["content"]
     assert ultimo["content"].startswith("¿dónde está mi pedido?")
+
+
+def test_con_datos_de_la_tienda_el_modelo_no_recibe_historial_ni_ejemplos(repo):
+    llm = FakeLLM()
+    c = cliente(repo, llm)
+    r = c.post("/chat", json={"message": "hola"})
+    cid = eventos(r)[0][1]["conversation_id"]
+    c.post("/chat", json={"conversation_id": cid, "message": "¿dónde está mi pedido CF-1007? demo4@comprafacil.pe"})
+    msgs = llm.recibidos[-1]
+    assert [m["role"] for m in msgs] == ["system", "user"]
+    assert "### Datos del sistema" in msgs[0]["content"] and "### Ejemplos" not in msgs[0]["content"]
+    assert msgs[0]["content"].count("\n**") == 1  # una sola política: la de la intención
+
+
+def test_sin_datos_el_historial_es_solo_el_ultimo_intercambio(repo):
+    llm = FakeLLM()
+    c = cliente(repo, llm)
+    cid = eventos(c.post("/chat", json={"message": "hola"}))[0][1]["conversation_id"]
+    c.post("/chat", json={"conversation_id": cid, "message": "quiero cancelar un pedido"})
+    c.post("/chat", json={"conversation_id": cid, "message": "mmm, no sé el código"})
+    msgs = llm.recibidos[-1]
+    assert len(msgs) <= 4  # system + último intercambio + mensaje actual

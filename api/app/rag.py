@@ -48,6 +48,7 @@ class Retriever:
             log.warning("embeddings no disponibles: %s", e)
             ejemplos = [] if intent in SIN_EJEMPLOS else await self.store.examples_by_intent(intent, k_examples)
             return politicas, ejemplos
-        _agregar(politicas, await self.store.match_policies(vec, k_policies))
+        if not politicas:  # el modelo se entrenó con la política de la intención; la semántica solo si no hay
+            _agregar(politicas, await self.store.match_policies(vec, k_policies))
         ejemplos = [] if intent in SIN_EJEMPLOS else await self.store.match_examples(vec, intent, k_examples)
         return politicas, ejemplos

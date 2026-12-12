@@ -36,9 +36,15 @@ def run(r, q, intent):
 def test_politicas_fijas_primero_y_ejemplos_por_intencion():
     store = StoreFalso()
     pols, ejs = run(Retriever(embed_ok, store), "quiero mi reembolso", "get_refund")
-    assert pols[0]["slug"] == "reembolsos"
-    assert len(pols) == 2 and pols[1]["slug"] == "devoluciones"
+    # Como en el entrenamiento: solo la política de la intención, sin búsqueda semántica extra.
+    assert [p["slug"] for p in pols] == ["reembolsos"] and "policies" not in store.llamadas
     assert ejs[0]["id"] == "bx-1" and ("examples", "get_refund") in store.llamadas
+
+
+def test_sin_politica_fija_usa_busqueda_semantica():
+    store = StoreFalso()
+    pols, _ = run(Retriever(embed_ok, store), "busco ollas", "product_search")
+    assert [p["slug"] for p in pols] == ["devoluciones", "envios"]
 
 
 def test_respaldo_si_falla_embedding():

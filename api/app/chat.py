@@ -76,9 +76,14 @@ class ChatService:
         s.state = plan.state
         politicas, ejemplos = await self.retriever.retrieve(mensaje, plan.intent)
         tr = plan.tool_result.to_dict() if plan.tool_result else None
+        # Mismo formato que el entrenamiento: con datos de la tienda, sin ejemplos ni historial (los datos ya dicen
+        # todo); sin datos, solo el último intercambio.
+        if tr:
+            ejemplos = []
+        historial = [] if tr else s.history[-2:]
         ctx = build_context_block(tr, politicas, ejemplos, need=plan.need,
                                   awaiting_confirmation=plan.awaiting_confirmation)
-        messages = build_messages(ctx, s.history, para_modelo)
+        messages = build_messages(ctx, historial, para_modelo)
         self.repo.log_message(cid, "user", mensaje, plan.intent, tr and tr["name"])
         fuentes = ([{"type": "herramienta", "id": tr["name"], "title": tr["name"]}] if tr else []) + \
                   [{"type": "politica", "id": p["slug"], "title": p["title"]} for p in politicas] + \

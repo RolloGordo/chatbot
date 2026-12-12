@@ -57,7 +57,9 @@ class Servidor:
         ]
         # El modelo ajustado se entrenó con un bloque <think></think> vacío al inicio de cada respuesta.
         if os.environ["MODEL_ID"].startswith("FabrizzioSV/"):
-            cmd += ["--chat-template", "/root/plantilla_chat.jinja"]
+            # El tokenizador guardado en Colab usa el formato de transformers 5, que vLLM 0.13 no lee;
+            # el del modelo base es idéntico (LoRA no cambia el vocabulario).
+            cmd += ["--chat-template", "/root/plantilla_chat.jinja", "--tokenizer", "Qwen/Qwen3-4B-Instruct-2507"]
         # La clave va por variable de entorno (con --api-key vLLM la imprime en los logs).
         env = {**os.environ, "VLLM_API_KEY": os.environ["LLM_API_KEY"]}
         self.proceso = subprocess.Popen(cmd, env=env)
