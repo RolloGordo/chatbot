@@ -52,3 +52,16 @@ def test_refund_amount_descuenta_cargo_de_cancelacion():
     o = _order("cancelado", "300.00")
     o.cancel_fee = Decimal("15.00")
     assert policies.refund_amount(o) == Decimal("285.00")
+
+
+def test_textos_de_politicas_reflejan_reglas():
+    docs = {d["slug"]: d["body"] for d in policies.POLICY_DOCS}
+    assert set(docs) == {"envios", "cancelaciones", "reembolsos", "devoluciones", "contacto"}
+    assert "5 %" in docs["cancelaciones"] and "S/ 5.00" in docs["cancelaciones"]
+    assert "7 días" in docs["reembolsos"] and policies.PLAZO_ABONO in docs["reembolsos"]
+    assert "(044) 555-0123" in docs["contacto"]
+
+
+def test_politicas_por_intencion():
+    assert [p["slug"] for p in policies.policies_for_intent("check_refund_policy")] == ["reembolsos", "devoluciones"]
+    assert policies.policies_for_intent("greeting") == []

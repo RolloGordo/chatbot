@@ -14,17 +14,13 @@ import string
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from common import DATA_DIR, write_jsonl
+from common import DATA_DIR, INTENCIONES_ALCANCE, write_jsonl
 
 REPO_ID = "bitext/Bitext-customer-support-llm-chatbot-training-dataset"
 REVISION = "430d1a89bd93bd1fa23c16f29dd53e73f0087443"
 FILENAME = "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv"
 SEED = 42
 
-INTENCIONES_ALCANCE = {
-    "track_order", "cancel_order", "check_cancellation_fee",
-    "get_refund", "track_refund", "check_refund_policy",
-}
 CUOTA_ALCANCE = 170
 CUOTA_RESTO = 110
 
