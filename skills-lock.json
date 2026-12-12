@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "deploy-to-vercel": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "fastapi": {
+      "commit": "a11076c7e22a1d756f3641e7e4a8d8b4b886b229",
+      "computedHash": "a5529d014b102d93a927eac9f3a04645884090d71ba728de56115a5c244a47af",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github"
+    },
+    "huggingface-datasets": {
+      "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "computedHash": "be979e085283148b152ea225c8608adcee5778a5b3023c5692619a0fdeb64ffa",
+      "skillPath": "skills/huggingface-datasets/SKILL.md",
+      "source": "huggingface/skills",
+      "sourceType": "github"
+    },
+    "render-deploy": {
+      "commit": "acc90c08a0705f54278a74d8bb6bb16201356952",
+      "computedHash": "3227981e460335954a4c24af661b29f3e4363f77176eb8e80b8cd1dceac9627c",
+      "skillPath": "skills/render-deploy/SKILL.md",
+      "source": "render-oss/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -22,3 +22,6 @@ wandb/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Documentación descargada por "modal skills install" (local)
+.claude/skills/modal/references/
