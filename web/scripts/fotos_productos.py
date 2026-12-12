@@ -52,7 +52,14 @@ CONSULTAS = {
 }
 
 # Índice de la candidata elegida por producto tras revisar las hojas de contacto.
-ELEGIDAS: dict[str, int] = {}
+ELEGIDAS: dict[str, int] = {
+    "olla-antiadherente-24": 9, "olla-presion-6l": 0, "sarten-28": 4, "set-cuchillos-5": 1, "tabla-bambu": 11,
+    "hervidor-electrico": 5, "licuadora-600w": 1, "set-contenedores": 0, "trapeador-giratorio": 10,
+    "escoba-cerdas-suaves": 4, "organizador-limpieza": 2, "set-panos-microfibra": 0, "aspiradora-de-mano": 9,
+    "cesto-ropa": 1, "juego-sabanas-2p": 7, "almohada-viscoelastica": 5, "edredon-reversible": 7,
+    "lampara-velador": 9, "cortina-blackout": 6, "espejo-redondo": 0, "set-cojines": 7, "florero-ceramica": 1,
+    "reloj-pared": 7, "vela-aromatica": 10,
+}
 
 
 def leer_env() -> dict[str, str]:
@@ -85,10 +92,12 @@ def buscar(cli: httpx.Client, q: str) -> list[dict]:
     return [normalizar(f) for f in r.json()["photos"]]
 
 
-def candidatas(cli: httpx.Client) -> None:
+def candidatas(cli: httpx.Client, solo: dict[str, str] | None = None) -> None:
+    """Sin argumentos busca todo; con slug=consulta repite solo esos productos."""
     CANDIDATAS.mkdir(parents=True, exist_ok=True)
-    todo = {}
-    for slug, q in CONSULTAS.items():
+    previo = CANDIDATAS / "candidatas.json"
+    todo = json.loads(previo.read_text(encoding="utf-8")) if solo and previo.exists() else {}
+    for slug, q in (solo or CONSULTAS).items():
         fotos = buscar(cli, q)
         todo[slug] = fotos
         hoja = Image.new("RGB", (4 * 260, 3 * 280), "white")
@@ -103,6 +112,29 @@ def candidatas(cli: httpx.Client) -> None:
     (CANDIDATAS / "candidatas.json").write_text(json.dumps(todo, ensure_ascii=False), encoding="utf-8")
 
 
+def cuadrar(im: Image.Image) -> Image.Image:
+    """Fondo claro de estudio: completa hasta el cuadrado con ese fondo. Foto de ambiente: recorte central."""
+    w, h = im.size
+    esquinas = [im.getpixel(p) for p in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3))]
+    if all(min(c) > 225 for c in esquinas):
+        fondo = tuple(sum(c[i] for c in esquinas) // 4 for i in range(3))
+        # Recorta al contorno del producto (lo que no es fondo) con un margen de estudio.
+        mascara = im.convert("L").point(lambda v: 255 if v < 215 else 0)
+        caja = mascara.getbbox()
+        if caja:
+            bw, bh = caja[2] - caja[0], caja[3] - caja[1]
+            m = int(max(bw, bh) * 0.16)
+            im = im.crop((max(0, caja[0] - m), max(0, caja[1] - m), min(w, caja[2] + m), min(h, caja[3] + m)))
+            w, h = im.size
+        lado = max(w, h)
+        lienzo = Image.new("RGB", (lado, lado), fondo)
+        lienzo.paste(im, ((lado - w) // 2, (lado - h) // 2))
+        return lienzo
+    lado = min(w, h)
+    x, y = (w - lado) // 2, (h - lado) // 2
+    return im.crop((x, y, x + lado, y + lado))
+
+
 def descargar(cli: httpx.Client) -> None:
     todo = json.loads((CANDIDATAS / "candidatas.json").read_text(encoding="utf-8"))
     SALIDA.mkdir(parents=True, exist_ok=True)
@@ -110,9 +142,8 @@ def descargar(cli: httpx.Client) -> None:
     for slug, fotos in todo.items():
         f = fotos[ELEGIDAS.get(slug, 0)]
         im = Image.open(io.BytesIO(cli.get(f["grande"]).content)).convert("RGB")
-        lado = min(im.size)
-        x, y = (im.width - lado) // 2, (im.height - lado) // 2
-        im = im.crop((x, y, x + lado, y + lado))
+        im = cuadrar(im)
+        lado = im.width
         if lado > 1600:
             im = im.resize((1600, 1600), Image.LANCZOS)
         im.save(SALIDA / f"{slug}.jpg", quality=84, optimize=True, progressive=True)
@@ -131,4 +162,7 @@ def descargar(cli: httpx.Client) -> None:
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "candidatas"
     with httpx.Client(timeout=60, follow_redirects=True) as c:
-        (candidatas if modo == "candidatas" else descargar)(c)
+        if modo == "candidatas":
+            candidatas(c, dict(a.split("=", 1) for a in sys.argv[2:]) or None)
+        else:
+            descargar(c)
