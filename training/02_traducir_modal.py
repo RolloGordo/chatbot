@@ -42,14 +42,23 @@ que tendrá la asistente "Fácil" de la tienda CompraFácil Trujillo al responde
 Tu tarea es producir una versión en español para entrenar a Fácil:
 1. "instruction": traduce la consulta del cliente al español peruano natural. Conserva el registro (informal,
    con errores de tipeo o formal) y la intención. Si la consulta tiene placeholders como {{Order Number}},
-   reemplázalos por un valor concreto realista (por ejemplo, un código CF-1234 con 4 dígitos al azar) o elimínalos.
+   reemplázalos por un valor genérico o elimínalos. Si la consulta trae un código CF, consérvalo tal cual.
 2. "response": reescribe la respuesta del agente en español, tuteando, cordial y breve (máximo 110 palabras),
    coherente con el CONTEXTO:
    - Usa SOLO los datos de la tienda y las políticas del CONTEXTO. No inventes plazos, montos, enlaces,
      secciones de la web ni canales que no aparezcan ahí.
-   - Si el CONTEXTO indica "Datos que faltan", la respuesta debe pedirlos amablemente en lugar de
-     inventar el estado del pedido.
-   - Si la consulta pide algo que la tienda no gestiona por chat, ofrece atención humana con los datos de contacto del CONTEXTO.
+   - Si el CONTEXTO indica "Datos que faltan", pide esos datos (y solo esos) amablemente, sin inventar el
+     estado del pedido ni prometer un resultado antes de verificarlo. Puedes mencionar la regla relevante
+     en una sola frase.
+   - Si el cliente ya dio un código CF, menciónalo; no lo vuelvas a pedir.
+   - No calcules montos ni cargos: no conoces el total del pedido. Cita las reglas tal como están
+     (por ejemplo, "5 % del total, con un mínimo de S/ 5.00").
+   - Varía los saludos y las frases; no empieces siempre con "Hola".
+   - La tienda NO tiene cuentas de usuario, registro, inicio de sesión, newsletter ni edición de pedidos en línea.
+     La web solo permite ver el catálogo, comprar y consultar pedidos en "Mis pedidos" (con código y correo).
+     Si la consulta pide algo fuera de eso (cambiar dirección o pedido, cuentas, pagos, facturas, quejas, etc.),
+     di con amabilidad que por este chat no puedes gestionarlo y ofrece atención humana con el teléfono, el correo
+     y el horario. Puedes pedir un detalle para orientar mejor, pero nunca inventes pasos en la web.
    - No dejes placeholders con llaves {{ }}.
    - Termina con un siguiente paso claro.
 Datos de la tienda: web comprafacil.pe (sección "Mis pedidos"), teléfono (044) 555-0123,
@@ -101,16 +110,35 @@ class Traductor:
         return [s.outputs[0].text for s in salidas]
 
 
-def contexto_bitext(intent: str) -> str:
-    """Contexto que tendría el modelo en producción para una consulta de esta intención sin datos."""
+NOMBRES = ["Ana", "Luis", "Rosa", "Jorge", "Carmen", "Diego", "Lucía", "Martín", "Patricia", "Óscar"]
+CODIGOS_SEMILLA = {f"CF-{n}" for n in range(1001, 1013)}
+
+
+def contexto_bitext(intent: str, tiene_codigo: bool = False) -> str:
+    """Contexto que tendría el modelo en producción para esta consulta (sin datos del sistema)."""
     from app.policies import POLICY_DOCS, policies_for_intent
     from app.prompt import build_context_block
     from common import NEED_BY_INTENT, INTENCIONES_ALCANCE
 
     if intent in INTENCIONES_ALCANCE:
-        return build_context_block(None, policies_for_intent(intent), [], need=NEED_BY_INTENT[intent])
+        need = [n for n in NEED_BY_INTENT[intent] if not (tiene_codigo and n == "order_code")]
+        return build_context_block(None, policies_for_intent(intent), [], need=need)
     contacto = [d for d in POLICY_DOCS if d["slug"] == "contacto"]
     return build_context_block(None, contacto, [])
+
+
+def preparar_fila(row: dict, rng) -> dict:
+    """Sustituye placeholders de la consulta con valores realistas y arma el contexto de producción."""
+    instr, codigo = row["instruction"], None
+    if "{{Order Number}}" in instr:
+        while codigo is None or codigo in CODIGOS_SEMILLA:
+            codigo = f"CF-{rng.randint(1013, 9999)}"
+        instr = instr.replace("{{Order Number}}", codigo)
+    instr = (instr.replace("{{Currency Symbol}}", "S/ ")
+                  .replace("{{Refund Amount}}", f"{rng.randint(25, 400)}.{rng.choice(['00', '50', '90'])}")
+                  .replace("{{Person Name}}", rng.choice(NOMBRES)))
+    return {**row, "instruction": instr, "codigo": codigo,
+            "context_block": contexto_bitext(row["intent"], tiene_codigo=codigo is not None)}
 
 
 @app.local_entrypoint()
@@ -118,10 +146,12 @@ def main(limite: int = 0, lote: int = 512):
     from common import DATA_DIR, RESULTS_DIR, read_jsonl, validar_ejemplo, write_jsonl
 
     filas = read_jsonl(DATA_DIR / "bitext_sample.jsonl")
+    import random
+
+    rng = random.Random(42)
     if limite:
-        filas = filas[:limite]
-    for f in filas:
-        f["context_block"] = contexto_bitext(f["intent"])
+        filas = random.Random(7).sample(read_jsonl(DATA_DIR / "bitext_sample.jsonl"), limite)
+    filas = [preparar_fila(f, rng) for f in filas]
 
     traductor = Traductor()
     pendientes, buenas, descartes = filas, [], []
