@@ -65,3 +65,12 @@ test("el chat conoce el pedido recién comprado y ofrece botones para confirmar"
   await chat.getByRole("button", { name: "Sí, confirmar" }).click();
   await expect.poll(() => chats().at(-1)?.message).toBe("sí");
 });
+
+test("el chat avisa que es una IA y cómo se tratan los datos", async ({ page }) => {
+  await simularApi(page, sse([]));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Pregúntale a Fácil" }).click();
+  const chat = page.getByRole("dialog", { name: "Chat con Fácil" });
+  await expect(chat.getByText(/Fácil es una IA y puede equivocarse/)).toBeVisible();
+  await expect(chat.getByText(/no escribas contraseñas ni datos de tarjetas/)).toBeVisible();
+});

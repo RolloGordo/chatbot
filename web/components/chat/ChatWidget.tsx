@@ -152,12 +152,16 @@ export function ChatWidget() {
           ))}
         </div>
 
+        <p className="border-t border-bruma bg-niebla px-5 py-2 text-[12px] leading-snug text-grafito">
+          Fácil es una IA y puede equivocarse. Guardamos esta conversación para mejorar el servicio; no escribas
+          contraseñas ni datos de tarjetas. Para hablar con una persona: (044) 555-0123.
+        </p>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             enviar();
           }}
-          className="flex items-end gap-2 border-t border-bruma p-4"
+          className="flex items-end gap-2 p-4"
         >
           <label htmlFor="mensaje-chat" className="sr-only">
             Escribe tu mensaje

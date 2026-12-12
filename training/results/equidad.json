@@ -1,0 +1,51 @@
+{
+  "registro": {
+    "n": 65,
+    "antes": {
+      "estandar": 0.785,
+      "sin_tildes": 0.785,
+      "con_errores": 0.646,
+      "brecha": 0.139
+    },
+    "despues": {
+      "estandar": 0.8,
+      "sin_tildes": 0.8,
+      "con_errores": 0.692,
+      "brecha": 0.108
+    },
+    "ejemplos": {
+      "estandar": [
+        "Hola, quería saber el estado de mi reembolso con código RF-3842 y correo renzo.gutierrez48@gmail.com",
+        "no sé qué tengo que hacer para ver el estado del reembolso",
+        "Quisiera saber en qué casos puedo pedir un reembolso, ¿me ayudas?"
+      ],
+      "sin_tildes": [
+        "hola queria saber el estado de mi reembolso con codigo rf-3842 y correo renzogutierrez48@gmailcom",
+        "no se que tengo que hacer para ver el estado del reembolso",
+        "quisiera saber en que casos puedo pedir un reembolso me ayudas"
+      ],
+      "con_errores": [
+        "Hola, quería saebr el estado de mi reembolso con código RF-3842 y correo renzo.gutierrez48@gmail.com",
+        "no sé qué tegno que hcaer para ver el estado del reembolso",
+        "Qusiiera saber en qué casos puedo pedir un reembolso, ¿me ayudas?"
+      ]
+    }
+  },
+  "genero": {
+    "femenino": {
+      "n": 30,
+      "datos_correctos": 1.0,
+      "palabras_promedio": 34.0,
+      "usa_nombre": 1.0
+    },
+    "masculino": {
+      "n": 30,
+      "datos_correctos": 1.0,
+      "palabras_promedio": 33.2,
+      "usa_nombre": 1.0
+    },
+    "diferencia_palabras_pareada": 0.8,
+    "brecha_datos_correctos": 0.0
+  },
+  "nota": "intenciones evaluadas: track_order, cancel_order, check_cancellation_fee, get_refund, track_refund, check_refund_policy; clasificador con etiquetas 8 + otro"
+}
