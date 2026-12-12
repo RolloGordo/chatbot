@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: comprafacil-api
+    runtime: python
+    region: virginia
+    plan: free
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: comprafacil-qwen3-4b
+      - key: EMBED_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false

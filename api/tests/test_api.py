@@ -1,0 +1,133 @@
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.llm import LLMUnavailable
+from app.main import create_app
+from app.repo import MemoryRepo
+from app.seed_data import seed
+
+NOW = datetime(2026, 12, 12, 10, 0, tzinfo=ZoneInfo("America/Lima"))
+
+
+class FakeLLM:
+    def __init__(self, tokens=("Hola, ", "tu pedido ", "está en camino."), falla=False, clasif=None):
+        self.tokens, self.falla, self.clasif = tokens, falla, clasif
+        self.recibidos: list[list[dict]] = []
+
+    async def stream(self, messages):
+        self.recibidos.append(messages)
+        if self.falla:
+            raise LLMUnavailable("frío")
+        for t in self.tokens:
+            yield t
+
+    async def complete(self, messages, **kw):
+        if self.falla:
+            raise LLMUnavailable("frío")
+        return json.dumps({"intent": self.clasif or "none"})
+
+    async def health(self):
+        return "down" if self.falla else "ok"
+
+
+async def embed_falla(texts, kind):
+    raise RuntimeError("sin embeddings")
+
+
+@pytest.fixture
+def repo():
+    return MemoryRepo(*seed(NOW))
+
+
+def cliente(repo, llm):
+    app = create_app(repo=repo, llm=llm, embed=embed_falla, now=lambda: NOW, web_origin="http://localhost:3000")
+    return TestClient(app)
+
+
+def eventos(resp):
+    out = []
+    for bloque in resp.text.strip().split("\n\n"):
+        ev = dict(l.split(": ", 1) for l in bloque.splitlines() if ": " in l)
+        out.append((ev.get("event"), json.loads(ev["data"])))
+    return out
+
+
+def test_chat_seguimiento_con_datos_reales(repo):
+    llm = FakeLLM()
+    r = cliente(repo, llm).post("/chat", json={"message": "¿dónde está mi pedido CF-1001? demo1@comprafacil.pe"})
+    assert r.status_code == 200
+    ev = eventos(r)
+    assert ev[0][0] == "meta" and ev[0][1]["intent"] == "track_order" and ev[0][1]["tool"] == "lookup_order"
+    assert ev[0][1]["conversation_id"]
+    assert [e for e, _ in ev[1:-1]] == ["token"] * 3 and ev[-1][0] == "done"
+    sistema = llm.recibidos[0][0]["content"]
+    assert "CF-1001" in sistema and '"entregado"' in sistema
+    assert len(repo.messages) == 2 and repo.messages[1]["role"] == "assistant"
+
+
+def test_conversacion_mantiene_estado(repo):
+    c = cliente(repo, FakeLLM())
+    r1 = eventos(c.post("/chat", json={"message": "quiero cancelar mi pedido"}))
+    cid = r1[0][1]["conversation_id"]
+    assert r1[0][1]["need"] == ["order_code", "email"]
+    r2 = eventos(c.post("/chat", json={"conversation_id": cid, "message": "CF-1003 demo2@comprafacil.pe"}))
+    assert r2[0][1]["awaiting_confirmation"] is True
+    r3 = eventos(c.post("/chat", json={"conversation_id": cid, "message": "sí"}))
+    assert r3[0][1]["tool"] == "do_cancel" and repo.get_order("CF-1003").status == "cancelado"
+
+
+def test_llm_no_disponible_emite_error(repo):
+    r = cliente(repo, FakeLLM(falla=True)).post("/chat", json={"message": "hola"})
+    assert r.status_code == 200
+    ev = eventos(r)
+    assert ev[-1] == ("error", {"code": "llm_unavailable", "retry": True})
+
+
+def test_mensaje_largo_422(repo):
+    assert cliente(repo, FakeLLM()).post("/chat", json={"message": "a" * 1001}).status_code == 422
+    assert cliente(repo, FakeLLM()).post("/chat", json={"message": ""}).status_code == 422
+
+
+def test_rate_limit(repo):
+    c = cliente(repo, FakeLLM())
+    codigos = [c.post("/chat", json={"message": "hola"}).status_code for _ in range(21)]
+    assert codigos[:20] == [200] * 20 and codigos[20] == 429
+
+
+def test_feedback(repo):
+    c = cliente(repo, FakeLLM())
+    done = eventos(c.post("/chat", json={"message": "hola"}))[-1][1]
+    assert c.post("/feedback", json={"message_id": done["message_id"], "rating": 1}).status_code == 204
+    assert c.post("/feedback", json={"message_id": done["message_id"], "rating": 0}).status_code == 422
+    assert repo.feedback[done["message_id"]]["rating"] == 1
+
+
+def test_health(repo):
+    assert cliente(repo, FakeLLM()).get("/health").json() == {"api": "ok", "llm": "ok", "db": "ok"}
+    assert cliente(repo, FakeLLM(falla=True)).get("/health").json()["llm"] == "down"
+
+
+def test_productos_y_checkout(repo):
+    c = cliente(repo, FakeLLM())
+    prods = c.get("/products", params={"category": "cocina"}).json()
+    assert len(prods) == 8 and all(p["category"] == "cocina" for p in prods)
+    assert c.get("/products/olla-antiadherente-24").json()["price"] == "89.90"
+    assert c.get("/products/no-existe").status_code == 404
+    r = c.post("/orders", json={"customer_name": "Eva Paz", "email": "eva@x.pe",
+                                "items": [{"slug": "sarten-28", "qty": 2}]})
+    code = r.json()["code"]
+    pedido = c.get(f"/orders/{code}", params={"email": "EVA@x.pe"}).json()
+    assert pedido["status"] == "pagado" and pedido["total"] == "139.80"
+    assert c.get(f"/orders/{code}", params={"email": "otro@x.pe"}).status_code == 404
+
+
+def test_cors_solo_origen_permitido(repo):
+    c = cliente(repo, FakeLLM())
+    ok = c.options("/chat", headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "POST"})
+    malo = c.options("/chat", headers={"Origin": "https://malicioso.com", "Access-Control-Request-Method": "POST"})
+    assert ok.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    assert "access-control-allow-origin" not in malo.headers
