@@ -31,9 +31,16 @@ def _producto(p) -> dict:
 def create_app(repo=None, llm=None, embed=None, now: Callable[[], datetime] | None = None,
                web_origin: str | None = None) -> FastAPI:
     cfg = Settings.from_env()
-    if repo is None:
+    if repo is None and cfg.supabase_key:
         from .supabase_repo import SupabaseRepo
         repo = SupabaseRepo(cfg.supabase_url, cfg.supabase_key)
+    elif repo is None:  # desarrollo local sin credenciales: datos semilla en memoria
+        import logging
+
+        from .repo import MemoryRepo
+        from .seed_data import seed
+        logging.getLogger(__name__).warning("SUPABASE_SERVICE_ROLE_KEY vacío: usando datos en memoria")
+        repo = MemoryRepo(*seed(datetime.now(LIMA)))
     llm = llm or LLMClient(cfg.llm_base_url, cfg.llm_api_key, cfg.llm_model)
     embed = embed or make_embed(cfg.embed_url, cfg.llm_api_key)
     now = now or (lambda: datetime.now(LIMA))

@@ -1,0 +1,11 @@
+{
+  "enlaces": {
+    "repositorio": "https://github.com/RolloGordo/chatbot",
+    "dataset": "https://huggingface.co/datasets/FabrizzioSV/bitext-comprafacil-es",
+    "modelo": "https://huggingface.co/FabrizzioSV/qwen3-4b-comprafacil-es",
+    "wandb": null
+  },
+  "dataset": { "bitext_muestra": 3330, "bitext_traducidos": 3238, "sinteticos": 364, "train": 3236, "val": 183, "test": 183 },
+  "entrenamiento": null,
+  "evaluacion": null
+}
