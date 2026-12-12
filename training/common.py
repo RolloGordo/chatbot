@@ -40,6 +40,8 @@ ella estar estas algunas algo nosotros mi mis tú te ti tu tus ellas nosotras vo
 puedes puedo tienes tengo está están estamos fue ser hacer aquí gracias tu pedido""".split())
 _WORD = _re.compile(r"[a-záéíóúñü]+")
 _CF = _re.compile(r"\bCF-\d{4,6}\b")
+_MONTO = _re.compile(r"S/\s?(\d+(?:[.,]\d{1,2})?)")
+MONTOS_DE_POLITICA = {"5.00", "5"}
 MAX_PALABRAS = 180
 
 
@@ -63,4 +65,9 @@ def validar_ejemplo(row: dict) -> list[str]:
         permitido = json.dumps(row["tool_data"], ensure_ascii=False) + " " + row.get("instruction", "")
         if any(code not in permitido for code in _CF.findall(resp)):
             problemas.append("dato_inventado")
+        for m in _MONTO.findall(resp):
+            monto = m.replace(",", ".")
+            if monto not in MONTOS_DE_POLITICA and monto not in permitido and f"{float(monto):.2f}" not in permitido:
+                problemas.append("monto_inventado")
+                break
     return problemas

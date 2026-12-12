@@ -12,6 +12,17 @@ from typing import Protocol
 from .domain import Order, Product, Refund
 
 
+STOPWORDS = {"algo", "para", "con", "los", "las", "del", "una", "uno", "unos", "unas", "que", "tienen", "tienes",
+             "busco", "quiero", "necesito", "hay", "venden", "productos", "producto", "cosas", "mi", "mis"}
+SINONIMOS = {"limpiar": "limpieza", "piso": "trapeador", "comida": "alimentos", "sala": "decoracion",
+             "decorar": "decoracion", "dormir": "dormitorio", "cama": "dormitorio"}
+
+
+def palabras_clave(q: str) -> list[str]:
+    ws = [w for w in normalizar(q).split() if len(w) > 2 and w not in STOPWORDS]
+    return [SINONIMOS.get(w, w) for w in ws]
+
+
 def normalizar(texto: str) -> str:
     t = unicodedata.normalize("NFD", texto.lower())
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
@@ -61,7 +72,7 @@ class MemoryRepo:
         return [copy.deepcopy(r) for r in self.refunds.values() if r.order_id == order_id]
 
     def search_products(self, q: str, limit: int = 5) -> list[Product]:
-        palabras = [w for w in normalizar(q).split() if len(w) > 2]
+        palabras = palabras_clave(q)
         def puntaje(p: Product) -> int:
             texto = normalizar(f"{p.name} {p.category} {p.description}")
             return sum(w.rstrip("s") in texto for w in palabras)

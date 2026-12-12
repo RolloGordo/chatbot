@@ -73,3 +73,8 @@ def test_find_products(repo):
 def test_seed_cubre_todos_los_estados(repo):
     from app.domain import ORDER_STATUSES
     assert {o.status for o in repo.orders.values()} == set(ORDER_STATUSES)
+
+
+def test_busqueda_ignora_palabras_vacias(repo):
+    nombres = [p["name"] for p in tools.find_products(repo, "algo para limpiar el piso").data["products"]]
+    assert nombres and not any("Olla" in n or "Sartén" in n for n in nombres)
