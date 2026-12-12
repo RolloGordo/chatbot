@@ -1,0 +1,113 @@
+{
+  "train": {
+    "filas": 3236,
+    "por_fuente": {
+      "bitext": 2910,
+      "sintetico": 326
+    },
+    "por_intencion": {
+      "cancel_order": 185,
+      "change_order": 98,
+      "change_shipping_address": 98,
+      "check_cancellation_fee": 203,
+      "check_invoice": 99,
+      "check_payment_methods": 98,
+      "check_refund_policy": 208,
+      "complaint": 98,
+      "contact_customer_service": 98,
+      "contact_human_agent": 98,
+      "create_account": 85,
+      "delete_account": 80,
+      "delivery_options": 92,
+      "delivery_period": 98,
+      "edit_account": 96,
+      "get_invoice": 99,
+      "get_refund": 202,
+      "newsletter_subscription": 98,
+      "payment_issue": 98,
+      "place_order": 98,
+      "product_search": 36,
+      "recover_password": 98,
+      "registration_problems": 98,
+      "review": 98,
+      "set_up_shipping_address": 98,
+      "switch_account": 63,
+      "track_order": 208,
+      "track_refund": 208
+    }
+  },
+  "val": {
+    "filas": 183,
+    "por_fuente": {
+      "bitext": 164,
+      "sintetico": 19
+    },
+    "por_intencion": {
+      "cancel_order": 10,
+      "change_order": 6,
+      "change_shipping_address": 6,
+      "check_cancellation_fee": 11,
+      "check_invoice": 5,
+      "check_payment_methods": 6,
+      "check_refund_policy": 11,
+      "complaint": 6,
+      "contact_customer_service": 6,
+      "contact_human_agent": 6,
+      "create_account": 5,
+      "delete_account": 4,
+      "delivery_options": 5,
+      "delivery_period": 6,
+      "edit_account": 5,
+      "get_invoice": 5,
+      "get_refund": 11,
+      "newsletter_subscription": 6,
+      "payment_issue": 6,
+      "place_order": 6,
+      "product_search": 2,
+      "recover_password": 6,
+      "registration_problems": 6,
+      "review": 6,
+      "set_up_shipping_address": 6,
+      "switch_account": 3,
+      "track_order": 11,
+      "track_refund": 11
+    }
+  },
+  "test": {
+    "filas": 183,
+    "por_fuente": {
+      "bitext": 164,
+      "sintetico": 19
+    },
+    "por_intencion": {
+      "cancel_order": 10,
+      "change_order": 6,
+      "change_shipping_address": 6,
+      "check_cancellation_fee": 11,
+      "check_invoice": 5,
+      "check_payment_methods": 6,
+      "check_refund_policy": 11,
+      "complaint": 6,
+      "contact_customer_service": 6,
+      "contact_human_agent": 6,
+      "create_account": 5,
+      "delete_account": 4,
+      "delivery_options": 5,
+      "delivery_period": 6,
+      "edit_account": 5,
+      "get_invoice": 5,
+      "get_refund": 11,
+      "newsletter_subscription": 6,
+      "payment_issue": 6,
+      "place_order": 6,
+      "product_search": 2,
+      "recover_password": 6,
+      "registration_problems": 6,
+      "review": 6,
+      "set_up_shipping_address": 6,
+      "switch_account": 3,
+      "track_order": 11,
+      "track_refund": 11
+    }
+  }
+}
