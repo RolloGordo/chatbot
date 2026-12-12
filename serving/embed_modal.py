@@ -3,8 +3,6 @@
 POST /embed {"texts": [...], "kind": "query" | "passage"} -> {"vectors": [[...384 floats]]}
 Requiere el encabezado Authorization: Bearer <LLM_API_KEY>.
 """
-from __future__ import annotations
-
 import modal
 
 MODELO = "intfloat/multilingual-e5-small"
