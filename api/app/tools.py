@@ -86,6 +86,24 @@ def do_cancel(repo: Repo, code: str, email: str, reason: str) -> ToolResult:
                                           "reembolso": reembolso})
 
 
+def _cargo(fee) -> str:
+    return "sin cargo" if not fee else f"con un cargo de S/ {fee:.2f}"
+
+
+def _explicar_reembolso(o: Order, motivo: str) -> str:
+    if motivo == "no_entregado":
+        if o.status == "enviado":
+            return ("El pedido está en camino y todavía no se entrega. El reembolso se puede pedir cuando llegue, "
+                    "hasta 7 días después de la entrega.")
+        return ("El pedido todavía no se envía, así que aún no corresponde un reembolso. Si el cliente ya no lo quiere, "
+                "se puede cancelar y reembolsar el pago en un solo paso.")
+    return {
+        "fuera_de_plazo": "Pasaron más de 7 días desde la entrega, así que ya no corresponde un reembolso.",
+        "sin_pago": "El pedido no se llegó a pagar, así que no hay dinero que devolver.",
+        "ya_solicitado": "Ya existe una solicitud de reembolso para este pedido; se sigue con su código RF.",
+    }.get(motivo, "")
+
+
 def preview_refund(repo: Repo, code: str, email: str, now: datetime) -> ToolResult:
     o = _auth_order(repo, code, email)
     if not o:
@@ -93,11 +111,20 @@ def preview_refund(repo: Repo, code: str, email: str, now: datetime) -> ToolResu
     existentes = repo.refunds_for_order(o.id)
     if existentes:
         return ToolResult("preview_refund", True, {"found": True, "order": _order_view(o), "eligible": False,
-                                                   "motivo": "ya_solicitado", "refund": _refund_view(existentes[0])})
+                                                   "motivo": "ya_solicitado", "refund": _refund_view(existentes[0]),
+                                                   "explicacion": _explicar_reembolso(o, "ya_solicitado")})
     ok, motivo = policies.refund_eligible(o, now)
     data = {"found": True, "order": _order_view(o), "eligible": ok, "motivo": motivo}
     if ok:
         data["amount"] = policies.refund_amount(o)
+    else:
+        data["explicacion"] = _explicar_reembolso(o, motivo)
+        fee = policies.cancel_fee(o)
+        if motivo == "no_entregado" and o.paid and fee is not None:
+            data["alternativa"] = {"accion": "cancelar_y_reembolsar", "cargo_cancelacion": f"{fee:.2f}",
+                                   "monto_reembolso": f"{o.total - fee:.2f}",
+                                   "descripcion": f"Cancelar el pedido {o.code} {_cargo(fee)} y solicitar el reembolso de "
+                                                  f"S/ {o.total - fee:.2f} al mismo medio de pago."}
     return ToolResult("preview_refund", True, data)
 
 
@@ -117,6 +144,21 @@ def refund_code_for_order(repo: Repo, code: str, email: str) -> str | None:
     o = _auth_order(repo, code, email)
     existentes = repo.refunds_for_order(o.id) if o else []
     return existentes[0].code if existentes else None
+
+
+def do_cancel_refund(repo: Repo, code: str, email: str, reason: str, now: datetime) -> ToolResult:
+    """Cancela un pedido pagado que aún no se envía y solicita el reembolso del pago, con una sola confirmación."""
+    c = do_cancel(repo, code, email, reason)
+    if not c.ok:
+        return c
+    r = do_refund(repo, code, email, reason, now)
+    if r.ok:
+        r.data["cancelado_en_este_turno"] = True
+        r.data["fee"] = c.data["fee"]
+        r.data["resumen"] = (f"Se canceló el pedido {code.upper()} {_cargo(c.data['fee'])} y se registró la solicitud de "
+                             f"reembolso {r.data['refund']['code']} por S/ {r.data['refund']['amount']:.2f}, que se abona en "
+                             f"{policies.PLAZO_ABONO} al mismo medio de pago.")
+    return r
 
 
 def lookup_refund(repo: Repo, refund_code: str, email: str) -> ToolResult:

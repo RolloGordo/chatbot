@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Literal
 
-PendingAction = Literal["cancel", "refund"]
+PendingAction = Literal["cancel", "refund", "cancel_refund"]
 
 
 @dataclass

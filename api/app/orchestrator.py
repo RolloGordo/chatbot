@@ -38,6 +38,10 @@ async def plan_turn(state: ConversationState, message: str, repo: Repo, now: dat
         if slots.is_affirmative(message):
             if action == "cancel":
                 tr = tools.do_cancel(repo, st.order_code, st.email, "solicitado por el cliente en el chat")
+            elif action == "cancel_refund":
+                tr = tools.do_cancel_refund(repo, st.order_code, st.email, "solicitado por el cliente en el chat", now)
+                if tr.ok:
+                    st.refund_code = tr.data["refund"]["code"]
             else:
                 tr = tools.do_refund(repo, st.order_code, st.email, "solicitado por el cliente en el chat", now)
                 if tr.ok:
@@ -86,8 +90,18 @@ async def plan_turn(state: ConversationState, message: str, repo: Repo, now: dat
         st.pending_action = "cancel" if awaiting else None
     elif intent == "get_refund":
         tr = tools.preview_refund(repo, st.order_code, st.email, now)
-        awaiting = bool(tr.data.get("eligible"))
-        st.pending_action = "refund" if awaiting else None
+        if tr.data.get("eligible"):
+            awaiting, st.pending_action = True, "refund"
+        elif tr.data.get("alternativa"):  # pagado y sin enviar: cancelar y reembolsar con un solo "sí"
+            alt = tr.data["alternativa"]
+            # El modelo conoce bien la vista previa de una cancelación: se la presenta así, con el reembolso incluido.
+            tr = tools.preview_cancel(repo, st.order_code, st.email)
+            tr.data["reembolso"] = {"posible": True, "monto": alt["monto_reembolso"],
+                                    "como": "se solicita automáticamente al confirmar la cancelación"}
+            tr.data["accion_propuesta"] = alt["descripcion"]
+            awaiting, st.pending_action = True, "cancel_refund"
+        else:
+            st.pending_action = None
     elif intent == "track_refund":
         tr = tools.lookup_refund(repo, st.refund_code, st.email)
     elif intent == "product_search":

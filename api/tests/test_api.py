@@ -62,7 +62,8 @@ def test_chat_seguimiento_con_datos_reales(repo):
     ev = eventos(r)
     assert ev[0][0] == "meta" and ev[0][1]["intent"] == "track_order" and ev[0][1]["tool"] == "lookup_order"
     assert ev[0][1]["conversation_id"]
-    assert [e for e, _ in ev[1:-1]] == ["token"] * 3 and ev[-1][0] == "done"
+    assert {e for e, _ in ev[1:-1]} == {"token"} and ev[-1][0] == "done"
+    assert "".join(d["t"] for e, d in ev if e == "token") == "Hola, tu pedido está en camino."
     sistema = llm.recibidos[0][0]["content"]
     assert "CF-1001" in sistema and '"entregado"' in sistema
     assert len(repo.messages) == 2 and repo.messages[1]["role"] == "assistant"
@@ -191,3 +192,24 @@ def test_sin_datos_el_historial_es_solo_el_ultimo_intercambio(repo):
     c.post("/chat", json={"conversation_id": cid, "message": "mmm, no sé el código"})
     msgs = llm.recibidos[-1]
     assert len(msgs) <= 4  # system + último intercambio + mensaje actual
+
+
+def test_desde_el_segundo_turno_no_saluda_de_nuevo(repo):
+    llm = FakeLLM(tokens=("Hola, gracias por contactarnos. ", "Tu pedido CF-1007 está en camino ", "y llega pronto."))
+    c = cliente(repo, llm)
+    r1 = eventos(c.post("/chat", json={"message": "hola"}))
+    t1 = "".join(d["t"] for e, d in r1 if e == "token")
+    assert t1.startswith("Hola")
+    cid = r1[0][1]["conversation_id"]
+    r2 = eventos(c.post("/chat", json={"conversation_id": cid, "message": "¿dónde está mi pedido CF-1007? demo4@comprafacil.pe"}))
+    t2 = "".join(d["t"] for e, d in r2 if e == "token")
+    assert t2 == "Tu pedido CF-1007 está en camino y llega pronto."
+
+
+def test_propuesta_de_cancelar_y_reembolsar_llega_al_modelo_como_pregunta(repo):
+    llm = FakeLLM()
+    r = cliente(repo, llm).post("/chat", json={"message": "quiero que me devuelvan el dinero de CF-1003, demo2@comprafacil.pe"})
+    meta = eventos(r)[0][1]
+    assert meta["intent"] == "get_refund" and meta["awaiting_confirmation"] is True
+    assert llm.recibidos[-1][-1]["content"].endswith("¿Pueden cancelar el pedido y devolverme el dinero?")
+    assert repo.get_order("CF-1003").status == "pagado"

@@ -120,3 +120,13 @@ def test_pedido_reciente_de_la_web_completa_los_datos(repo):
     p = turno(st, "¿dónde está mi pedido?", repo)
     assert p.intent == "track_order" and p.need == []
     assert p.tool_result.name == "lookup_order" and p.tool_result.data["order"]["code"] == "CF-1007"
+
+
+def test_reembolso_de_pedido_pagado_cancela_y_reembolsa_con_un_si(repo):
+    p = turno(ConversationState(), "me equivoqué de producto, quiero que me devuelvan el dinero de CF-1003 demo2@comprafacil.pe", repo)
+    assert p.intent == "get_refund" and p.awaiting_confirmation and p.state.pending_action == "cancel_refund"
+    assert repo.get_order("CF-1003").status == "pagado"
+    p = turno(p.state, "sí", repo)
+    assert p.tool_result.name == "do_refund" and p.tool_result.ok
+    assert repo.get_order("CF-1003").status == "cancelado"
+    assert p.state.refund_code == p.tool_result.data["refund"]["code"]

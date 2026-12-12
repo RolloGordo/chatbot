@@ -15,6 +15,7 @@ from .llm import LLMUnavailable
 from .orchestrator import OUT_OF_SCOPE, plan_turn
 from .prompt import build_context_block, build_messages
 from .rag import Retriever
+from .salida import pulir
 from .state import ConversationState
 
 log = logging.getLogger(__name__)
@@ -83,6 +84,9 @@ class ChatService:
         historial = [] if tr else s.history[-2:]
         ctx = build_context_block(tr, politicas, ejemplos, need=plan.need,
                                   awaiting_confirmation=plan.awaiting_confirmation)
+        if plan.awaiting_confirmation and plan.state.pending_action == "cancel_refund":
+            # El reembolso aún no aplica (pedido sin enviar): el modelo explica la propuesta como respuesta a esta pregunta.
+            para_modelo += " ¿Pueden cancelar el pedido y devolverme el dinero?"
         messages = build_messages(ctx, historial, para_modelo)
         self.repo.log_message(cid, "user", mensaje, plan.intent, tr and tr["name"])
         fuentes = ([{"type": "herramienta", "id": tr["name"], "title": tr["name"]}] if tr else []) + \
@@ -92,7 +96,7 @@ class ChatService:
                        "need": plan.need, "awaiting_confirmation": plan.awaiting_confirmation, "sources": fuentes}
         partes: list[str] = []
         try:
-            async for t in self.llm.stream(messages):
+            async for t in pulir(self.llm.stream(messages), primer_turno=not s.history):
                 partes.append(t)
                 yield "token", {"t": t}
         except LLMUnavailable as e:

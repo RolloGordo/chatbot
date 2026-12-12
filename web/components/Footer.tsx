@@ -3,7 +3,7 @@ import Link from "next/link";
 const COLUMNAS = [
   {
     titulo: "Atención humana",
-    lineas: ["Lunes a sábado, 9:00 a 19:00", "(044) 555-0123", "soporte@comprafacil.pe"],
+    lineas: ["Lunes a sábado, 9:00 a 19:00", "(044) 555-0123", "hfsv123456@gmail.com"],
   },
   {
     titulo: "Políticas",

@@ -42,9 +42,9 @@ def refund_amount(order: Order) -> Decimal:
 
 STORE_INFO = {
     "nombre": "CompraFácil Trujillo",
-    "web": "comprafacil.pe",
+    "web": "chatbot-two-murex.vercel.app",
     "telefono": "(044) 555-0123",
-    "correo": "soporte@comprafacil.pe",
+    "correo": "hfsv123456@gmail.com",
     "horario": "lunes a sábado de 9:00 a 19:00",
     "seccion_pedidos": "Mis pedidos",
 }
@@ -53,7 +53,7 @@ POLICY_DOCS = [
     {"slug": "envios", "title": "Envíos",
      "body": "Enviamos a todo Trujillo y La Libertad. Preparamos el pedido en 1 a 2 días hábiles después "
              "del pago y la entrega toma de 1 a 3 días hábiles más. Puedes ver el estado y la fecha estimada "
-             "en la sección Mis pedidos de comprafacil.pe con tu código de pedido y correo."},
+             f"en la sección Mis pedidos de {STORE_INFO['web']} con tu código de pedido y correo."},
     {"slug": "cancelaciones", "title": "Cancelaciones",
      "body": "Puedes cancelar sin costo mientras el pedido esté pendiente o pagado. Si ya está en preparación, "
              "el cargo por cancelación es el 5 % del total, con un mínimo de S/ 5.00. Una vez enviado o "
@@ -68,7 +68,7 @@ POLICY_DOCS = [
              "devoluciones de productos de higiene abiertos."},
     {"slug": "contacto", "title": "Contacto y atención humana",
      "body": "Atención humana de lunes a sábado de 9:00 a 19:00 al (044) 555-0123 o por correo a "
-             "soporte@comprafacil.pe."},
+             f"{STORE_INFO['correo']}."},
 ]
 
 _INTENT_POLICIES = {

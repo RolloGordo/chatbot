@@ -86,3 +86,26 @@ def test_el_pedido_trae_el_estado_explicado(repo):
     assert o["status"] == "pagado" and "todavía no se envía" in o["status_detalle"]
     o = tools.lookup_order(repo, "CF-1007", "demo4@comprafacil.pe").data["order"]
     assert o["status"] == "enviado" and "en camino" in o["status_detalle"]
+
+
+def test_reembolso_de_pedido_no_enviado_propone_cancelar_y_reembolsar(repo):
+    d = tools.preview_refund(repo, "CF-1003", "demo2@comprafacil.pe", NOW).data
+    assert d["eligible"] is False and d["motivo"] == "no_entregado"
+    assert "todavía no" in d["explicacion"]
+    alt = d["alternativa"]
+    assert {k: alt[k] for k in ("accion", "cargo_cancelacion", "monto_reembolso")} == {
+        "accion": "cancelar_y_reembolsar", "cargo_cancelacion": "0.00", "monto_reembolso": "129.90"}
+    assert alt["descripcion"] == "Cancelar el pedido CF-1003 sin cargo y solicitar el reembolso de S/ 129.90 al mismo medio de pago."
+
+
+def test_reembolso_de_pedido_en_camino_explica_que_espere(repo):
+    d = tools.preview_refund(repo, "CF-1007", "demo4@comprafacil.pe", NOW).data
+    assert d["eligible"] is False and "alternativa" not in d and "entrega" in d["explicacion"]
+
+
+def test_cancelar_y_reembolsar_en_un_paso(repo):
+    r = tools.do_cancel_refund(repo, "CF-1005", "demo3@comprafacil.pe", "cliente", NOW)
+    assert r.ok and r.data["order"]["status"] == "cancelado" and r.data["refund"]["code"].startswith("RF-")
+    assert r.data["refund"]["amount"] == r.data["order"]["total"] - r.data["order"]["cancel_fee"]
+    assert r.data["cancelado_en_este_turno"] is True
+    assert r.data["resumen"].startswith("Se canceló el pedido CF-1005 con un cargo de S/ ") and r.data["refund"]["code"] in r.data["resumen"]
