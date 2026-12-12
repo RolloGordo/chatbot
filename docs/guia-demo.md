@@ -4,8 +4,21 @@
 1. Abre la tienda en Vercel y luego la página **Cómo funciona**. Esto despierta Render.
 2. Abre el chat y espera a que desaparezca "Encendiendo el modelo". Esto despierta Modal; puede tardar 1–2 min.
 3. Si en la demo anterior se cancelaron pedidos, re-siembra los datos ejecutando `db/migrations/002_seed.sql` en el
-   editor SQL de Supabase.
+   editor SQL de Supabase. Esto también borra los pedidos y reembolsos de prueba (CF-1013 en adelante, RF-3001 en adelante).
 4. Ten abiertas en pestañas: el run de W&B, el modelo en Hugging Face y `training/results/eval_resumen.md`.
+
+## Camino feliz: la tienda y el chat conectados (2 minutos)
+Muestra que el chat ve lo que el usuario hace en la web y que sus acciones cambian la base de datos.
+
+| Paso | Qué hacer | Qué se ve |
+|---|---|---|
+| 1 | Agrega un producto al carrito y paga con tu nombre y un correo | Código nuevo, por ejemplo CF-1015 |
+| 2 | Abre **Pregúntale a Fácil** | "Veo tu pedido reciente CF-1015" y sugerencias con ese código |
+| 3 | Escribe `¿dónde está mi pedido?` | Responde con el estado real sin pedir código ni correo |
+| 4 | Ve a **Mis pedidos** → *Ver mi pedido reciente*, y con la página a la vista abre el chat y escribe `quiero cancelarlo` | Explica que no hay cargo y muestra **Sí, confirmar** / **No** |
+| 5 | Pulsa **Sí, confirmar** | El pedido queda cancelado y **Mis pedidos** cambia a CANCELADO sin recargar |
+| 6 | Escribe `quiero el reembolso` y confirma | Crea un código RF real (por ejemplo RF-3003) |
+| 7 | Escribe `¿cómo va mi reembolso?` | Consulta el reembolso recién creado sin pedir el código |
 
 ## Guion
 | Minuto | Qué mostrar | Consulta |
