@@ -118,7 +118,7 @@ def contexto_bitext(intent: str, tiene_codigo: bool = False) -> str:
     """Contexto que tendría el modelo en producción para esta consulta (sin datos del sistema)."""
     from app.policies import POLICY_DOCS, policies_for_intent
     from app.prompt import build_context_block
-    from common import NEED_BY_INTENT, INTENCIONES_ALCANCE
+    from common import INTENCIONES_ALCANCE, NEED_BY_INTENT
 
     if intent in INTENCIONES_ALCANCE:
         need = [n for n in NEED_BY_INTENT[intent] if not (tiene_codigo and n == "order_code")]

@@ -10,8 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "api"))
 DATA_DIR = Path(__file__).resolve().parent / "data"
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
-from app.intents import REQUIRED_SLOTS as NEED_BY_INTENT  # noqa: E402
-from app.intents import SCOPE_INTENTS  # noqa: E402
+from app.intents import REQUIRED_SLOTS, SCOPE_INTENTS  # noqa: E402
+
+NEED_BY_INTENT = REQUIRED_SLOTS
 
 INTENCIONES_ALCANCE = set(SCOPE_INTENTS)
 

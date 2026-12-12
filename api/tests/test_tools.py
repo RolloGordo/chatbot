@@ -2,7 +2,6 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import pytest
-
 from app import tools
 from app.repo import MemoryRepo
 from app.seed_data import seed

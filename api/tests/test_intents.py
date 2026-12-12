@@ -1,5 +1,4 @@
 import pytest
-
 from app.intents import detect
 
 

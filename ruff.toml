@@ -1,0 +1,8 @@
+line-length = 140
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E", "F", "W", "I"]
+# E402: los scripts agregan api/ y training/ al sys.path antes de importar.
+# E501: prompts y datos semilla son prosa larga. E741: nombres cortos en comprensiones.
+ignore = ["E402", "E501", "E741"]

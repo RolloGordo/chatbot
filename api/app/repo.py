@@ -11,7 +11,6 @@ from typing import Protocol
 
 from .domain import Order, Product, Refund
 
-
 STOPWORDS = {"algo", "para", "con", "los", "las", "del", "una", "uno", "unos", "unas", "que", "tienen", "tienes",
              "busco", "quiero", "necesito", "hay", "venden", "productos", "producto", "cosas", "mi", "mis"}
 SINONIMOS = {"limpiar": "limpieza", "piso": "trapeador", "comida": "alimentos", "sala": "decoracion",

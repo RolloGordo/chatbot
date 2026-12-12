@@ -3,12 +3,11 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.llm import LLMUnavailable
 from app.main import create_app
 from app.repo import MemoryRepo
 from app.seed_data import seed
+from fastapi.testclient import TestClient
 
 NOW = datetime(2026, 12, 12, 10, 0, tzinfo=ZoneInfo("America/Lima"))
 

@@ -11,8 +11,8 @@ import json
 import random
 from collections import Counter, defaultdict
 
-from common import DATA_DIR, RESULTS_DIR, read_jsonl, write_jsonl  # agrega api/ al sys.path
 from app.prompt import build_context_block, build_messages  # noqa: E402
+from common import DATA_DIR, RESULTS_DIR, read_jsonl, write_jsonl  # agrega api/ al sys.path
 
 HF_DATASET = "FabrizzioSV/bitext-comprafacil-es"
 SEED = 42
