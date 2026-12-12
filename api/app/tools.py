@@ -100,6 +100,13 @@ def do_refund(repo: Repo, code: str, email: str, reason: str, now: datetime) -> 
     return ToolResult("do_refund", True, {"found": True, "order": _order_view(o), "refund": _refund_view(r)})
 
 
+def refund_code_for_order(repo: Repo, code: str, email: str) -> str | None:
+    """Código del reembolso de un pedido, si el correo coincide y ya se solicitó."""
+    o = _auth_order(repo, code, email)
+    existentes = repo.refunds_for_order(o.id) if o else []
+    return existentes[0].code if existentes else None
+
+
 def lookup_refund(repo: Repo, refund_code: str, email: str) -> ToolResult:
     r = repo.get_refund(refund_code)
     if not r or r.email.strip().lower() != (email or "").strip().lower():

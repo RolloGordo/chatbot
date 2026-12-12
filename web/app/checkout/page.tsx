@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useChat } from "@/components/chat/ChatContext";
 import { createOrder, soles } from "@/lib/api";
 import { useCarrito } from "@/lib/cart";
+import { guardarPedidoReciente } from "@/lib/pedidoReciente";
 
 export default function Checkout() {
   const { lineas, total, vaciar } = useCarrito();
@@ -47,6 +48,7 @@ export default function Checkout() {
     try {
       const { code } = await createOrder({ customer_name: nombre, email, items: lineas.map((l) => ({ slug: l.slug, qty: l.qty })) });
       vaciar();
+      guardarPedidoReciente({ code, email });
       setEstado({ tipo: "ok", code, email });
     } catch (err) {
       setEstado({ tipo: "error", msg: err instanceof Error ? err.message : "No pudimos registrar el pedido." });

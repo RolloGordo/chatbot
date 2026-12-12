@@ -130,3 +130,42 @@ def test_cors_solo_origen_permitido(repo):
     malo = c.options("/chat", headers={"Origin": "https://malicioso.com", "Access-Control-Request-Method": "POST"})
     assert ok.headers.get("access-control-allow-origin") == "http://localhost:3000"
     assert "access-control-allow-origin" not in malo.headers
+
+
+def test_chat_usa_el_pedido_reciente_de_la_web(repo):
+    r = cliente(repo, FakeLLM()).post("/chat", json={
+        "message": "¿dónde está mi pedido?",
+        "pedido_reciente": {"code": "CF-1007", "email": "demo4@comprafacil.pe"}})
+    meta = eventos(r)[0][1]
+    assert meta["intent"] == "track_order" and meta["tool"] == "lookup_order" and meta["need"] == []
+
+
+def test_pedido_reciente_no_pisa_el_codigo_que_escribe_el_cliente(repo):
+    r = cliente(repo, FakeLLM()).post("/chat", json={
+        "message": "¿dónde está mi pedido CF-1005?",
+        "pedido_reciente": {"code": "CF-1007", "email": "demo4@comprafacil.pe"}})
+    meta = eventos(r)[0][1]
+    assert meta["intent"] == "track_order" and meta["need"] == ["email"]
+
+
+def test_pedido_reciente_con_formato_invalido_422(repo):
+    r = cliente(repo, FakeLLM()).post("/chat", json={"message": "hola", "pedido_reciente": {"code": "X", "email": "no"}})
+    assert r.status_code == 422
+
+
+def test_pedido_reciente_aplica_si_el_mensaje_nombra_el_mismo_codigo(repo):
+    r = cliente(repo, FakeLLM()).post("/chat", json={
+        "message": "Quiero cancelar mi pedido CF-1003",
+        "pedido_reciente": {"code": "CF-1003", "email": "demo2@comprafacil.pe"}})
+    meta = eventos(r)[0][1]
+    assert meta["intent"] == "cancel_order" and meta["need"] == [] and meta["awaiting_confirmation"] is True
+
+
+def test_el_modelo_ve_los_datos_del_pedido_reciente(repo):
+    llm = FakeLLM()
+    cliente(repo, llm).post("/chat", json={
+        "message": "¿dónde está mi pedido?",
+        "pedido_reciente": {"code": "CF-1007", "email": "demo4@comprafacil.pe"}})
+    ultimo = llm.recibidos[-1][-1]
+    assert ultimo["role"] == "user" and "CF-1007" in ultimo["content"] and "demo4@comprafacil.pe" in ultimo["content"]
+    assert ultimo["content"].startswith("¿dónde está mi pedido?")

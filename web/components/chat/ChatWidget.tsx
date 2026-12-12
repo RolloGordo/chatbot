@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { usePedidoReciente } from "@/lib/pedidoReciente";
+
 import { useChat } from "./ChatContext";
 import { MessageBubble } from "./MessageBubble";
 import { useChatStream } from "./useChatStream";
@@ -30,6 +32,10 @@ export function ChatWidget() {
   const entrada = useRef<HTMLTextAreaElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const ocupado = status === "streaming";
+  const reciente = usePedidoReciente();
+  const sugerencias = reciente
+    ? [`¿Dónde está mi pedido ${reciente.code}?`, `Quiero cancelar mi pedido ${reciente.code}`, "¿Cuál es la política de devoluciones?", "Busco ollas antiadherentes"]
+    : SUGERENCIAS;
 
   useEffect(() => {
     if (!abierto) return;
@@ -115,10 +121,13 @@ export function ChatWidget() {
             <div className="aparecer space-y-5">
               <p className="text-[16px] leading-relaxed">
                 Hola, soy Fácil. Puedo revisar el estado de tu pedido, cancelarlo, gestionar un reembolso o ayudarte a
-                encontrar productos. Para tus pedidos te pediré el código (CF-1234) y tu correo.
+                encontrar productos.{" "}
+                {reciente
+                  ? `Veo tu pedido reciente ${reciente.code}: puedes preguntarme por él sin escribir el código ni el correo.`
+                  : "Para tus pedidos te pediré el código (CF-1234) y tu correo."}
               </p>
               <div className="flex flex-wrap gap-2">
-                {SUGERENCIAS.map((s) => (
+                {sugerencias.map((s) => (
                   <button
                     key={s}
                     onClick={() => enviar(s)}
@@ -130,8 +139,16 @@ export function ChatWidget() {
               </div>
             </div>
           )}
-          {messages.map((m) => (
-            <MessageBubble key={m.id} m={m} onRate={calificar} onRetry={reintentar} />
+          {messages.map((m, i) => (
+            <MessageBubble
+              key={m.id}
+              m={m}
+              onRate={calificar}
+              onRetry={reintentar}
+              onResponder={
+                i === messages.length - 1 && m.awaitingConfirmation && m.messageId && !ocupado ? (t) => enviar(t) : undefined
+              }
+            />
           ))}
         </div>
 

@@ -72,7 +72,8 @@ def create_app(repo=None, llm=None, embed=None, now: Callable[[], datetime] | No
     @app.post("/chat", response_class=EventSourceResponse, dependencies=[Depends(limitar)])
     async def chat_endpoint(body: ChatIn, request: Request) -> AsyncIterable[ServerSentEvent]:
         async for evento, datos in chat.turno(body.conversation_id, body.message,
-                                              request.headers.get("user-agent", "")[:200]):
+                                              request.headers.get("user-agent", "")[:200],
+                                              body.pedido_reciente.model_dump() if body.pedido_reciente else None):
             yield ServerSentEvent(data=datos, event=evento)
 
     @app.post("/feedback", status_code=204)

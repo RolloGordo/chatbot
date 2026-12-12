@@ -96,3 +96,27 @@ def test_busqueda_productos(repo):
 def test_estado_serializable(repo):
     p = turno(ConversationState(), "cancela CF-1003 demo2@comprafacil.pe", repo)
     assert ConversationState.from_dict(p.state.to_dict()) == p.state
+
+
+def test_recuerda_el_reembolso_recien_creado(repo):
+    p = turno(ConversationState(), "quiero el reembolso de CF-1001 demo1@comprafacil.pe", repo)
+    p = turno(p.state, "sí", repo)
+    assert p.tool_result.name == "do_refund" and p.tool_result.ok
+    codigo = p.tool_result.data["refund"]["code"]
+    assert p.state.refund_code == codigo
+    p = turno(p.state, "¿cómo va mi reembolso?", repo)
+    assert p.intent == "track_refund" and p.need == []
+    assert p.tool_result.name == "lookup_refund" and p.tool_result.data["refund"]["code"] == codigo
+
+
+def test_estado_de_reembolso_a_partir_del_pedido(repo):
+    p = turno(ConversationState(), "¿cómo va el reembolso de mi pedido CF-1011? correo demo6@comprafacil.pe", repo)
+    assert p.intent == "track_refund" and p.need == []
+    assert p.tool_result.name == "lookup_refund" and p.tool_result.data["refund"]["code"] == "RF-2001"
+
+
+def test_pedido_reciente_de_la_web_completa_los_datos(repo):
+    st = ConversationState(order_code="CF-1007", email="demo4@comprafacil.pe")
+    p = turno(st, "¿dónde está mi pedido?", repo)
+    assert p.intent == "track_order" and p.need == []
+    assert p.tool_result.name == "lookup_order" and p.tool_result.data["order"]["code"] == "CF-1007"

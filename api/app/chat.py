@@ -6,9 +6,10 @@ import logging
 import re
 import time
 from collections.abc import AsyncIterator, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 
+from . import slots
 from .intents import ALL_INTENTS
 from .llm import LLMUnavailable
 from .orchestrator import OUT_OF_SCOPE, plan_turn
@@ -59,16 +60,25 @@ class ChatService:
         m = re.search(r'"intent"\s*:\s*"([a-z_]+)"', out)
         return m.group(1) if m else None
 
-    async def turno(self, cid: str | None, mensaje: str, user_agent: str = "") -> AsyncIterator[tuple[str, dict]]:
+    async def turno(self, cid: str | None, mensaje: str, user_agent: str = "",
+                    pedido_reciente: dict | None = None) -> AsyncIterator[tuple[str, dict]]:
         t0 = time.time()
         cid, s = self._sesion(cid, user_agent)
+        # Lo que el usuario hizo en la web (comprar o consultar un pedido) completa los datos que falten,
+        # salvo que el mensaje traiga otro código de pedido.
+        nombrado = slots.extract_order_code(mensaje)
+        para_modelo = mensaje
+        if pedido_reciente and not s.state.order_code and nombrado in (None, pedido_reciente["code"]):
+            s.state = replace(s.state, order_code=pedido_reciente["code"], email=s.state.email or pedido_reciente["email"])
+            # El modelo ve los datos como si el cliente los hubiera escrito (así se entrenó); el registro guarda el original.
+            para_modelo = f"{mensaje} (Mi pedido es {s.state.order_code} y mi correo es {s.state.email}.)"
         plan = await plan_turn(s.state, mensaje, self.repo, self.now(), llm_classify=self.clasificar)
         s.state = plan.state
         politicas, ejemplos = await self.retriever.retrieve(mensaje, plan.intent)
         tr = plan.tool_result.to_dict() if plan.tool_result else None
         ctx = build_context_block(tr, politicas, ejemplos, need=plan.need,
                                   awaiting_confirmation=plan.awaiting_confirmation)
-        messages = build_messages(ctx, s.history, mensaje)
+        messages = build_messages(ctx, s.history, para_modelo)
         self.repo.log_message(cid, "user", mensaje, plan.intent, tr and tr["name"])
         fuentes = ([{"type": "herramienta", "id": tr["name"], "title": tr["name"]}] if tr else []) + \
                   [{"type": "politica", "id": p["slug"], "title": p["title"]} for p in politicas] + \
@@ -91,7 +101,7 @@ class ChatService:
         texto = "".join(partes).strip()
         latencia = int((time.time() - t0) * 1000)
         mid = self.repo.log_message(cid, "assistant", texto, plan.intent, tr and tr["name"], latencia)
-        s.history = (s.history + [{"role": "user", "content": mensaje},
+        s.history = (s.history + [{"role": "user", "content": para_modelo},
                                   {"role": "assistant", "content": texto}])[-HISTORIAL_MAX:]
         yield "done", {"message_id": mid, "latency_ms": latencia}
 

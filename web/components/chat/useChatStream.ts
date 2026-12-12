@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { API_URL, getHealth } from "@/lib/api";
+import { avisarPedidoActualizado, leerPedidoReciente } from "@/lib/pedidoReciente";
 
 export type Fuente = { type: "herramienta" | "politica" | "ejemplo"; id: string; title: string };
 
@@ -100,12 +101,13 @@ export function useChatStream(activo: boolean) {
       const r = await fetch(`${API_URL}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-        body: JSON.stringify({ conversation_id: conversationId.current, message: limpio }),
+        body: JSON.stringify({ conversation_id: conversationId.current, message: limpio, pedido_reciente: leerPedidoReciente() }),
       });
       if (r.status === 429) throw new Error("Escribiste muchos mensajes seguidos. Espera un minuto y vuelve a intentarlo.");
       if (!r.ok || !r.body) throw new Error(AVISO_FRIO);
       const lector = r.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
+      let accion = false;
       for (;;) {
         const { value, done } = await lector.read();
         if (done) break;
@@ -114,6 +116,7 @@ export function useChatStream(activo: boolean) {
         for (const { event, data } of eventos) {
           if (event === "meta") {
             conversationId.current = data.conversation_id as string;
+            accion = data.tool === "do_cancel" || data.tool === "do_refund";
             actualizar(asistente, {
               intent: data.intent as string | null,
               tool: data.tool as string | null,
@@ -124,6 +127,7 @@ export function useChatStream(activo: boolean) {
             actualizar(asistente, (m) => ({ text: m.text + (data.t as string) }));
           } else if (event === "done") {
             actualizar(asistente, { messageId: data.message_id as string, latencyMs: data.latency_ms as number });
+            if (accion) avisarPedidoActualizado();
           } else if (event === "error") {
             throw new Error(AVISO_FRIO);
           }

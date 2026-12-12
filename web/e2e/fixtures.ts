@@ -20,9 +20,10 @@ export async function simularApi(page: Page, sse: string) {
     posts.push({ url: r.request().url(), body: r.request().postDataJSON() });
     await r.fulfill({ status: 201, json: { code: "CF-1013" } });
   });
-  await page.route("**/chat", (r) =>
-    r.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse }),
-  );
+  await page.route("**/chat", async (r) => {
+    posts.push({ url: r.request().url(), body: r.request().postDataJSON() });
+    await r.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse });
+  });
   await page.route("**/feedback", async (r) => {
     posts.push({ url: r.request().url(), body: r.request().postDataJSON() });
     await r.fulfill({ status: 204, body: "" });

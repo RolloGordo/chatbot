@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { useChat } from "@/components/chat/ChatContext";
 import { ESTADOS, getOrder, type Pedido, soles } from "@/lib/api";
+import { alActualizarPedido, guardarPedidoReciente, usePedidoReciente } from "@/lib/pedidoReciente";
 
 const PASOS = ["pagado", "preparando", "enviado", "entregado"];
 const fecha = (d: string | null) =>
@@ -16,15 +17,27 @@ export default function MisPedidos() {
   const [error, setError] = useState("");
   const { abrir } = useChat();
 
-  async function buscar(e: React.FormEvent) {
-    e.preventDefault();
+  const reciente = usePedidoReciente();
+
+  const consultar = useCallback(async (c: string, m: string) => {
     setError("");
-    setPedido(null);
     try {
-      setPedido(await getOrder(code.trim(), email.trim()));
+      const p = await getOrder(c.trim(), m.trim());
+      setPedido(p);
+      guardarPedidoReciente({ code: p.code, email: m });
     } catch (err) {
+      setPedido(null);
       setError(err instanceof Error ? err.message : "No pudimos consultar el pedido.");
     }
+  }, []);
+
+  // Si el chat cancela o tramita un reembolso, el pedido mostrado se vuelve a leer de la base de datos.
+  useEffect(() => alActualizarPedido(() => pedido && void consultar(pedido.code, email)), [pedido, email, consultar]);
+
+  async function buscar(e: React.FormEvent) {
+    e.preventDefault();
+    setPedido(null);
+    await consultar(code, email);
   }
 
   const paso = pedido ? PASOS.indexOf(pedido.status) : -1;
@@ -39,6 +52,19 @@ export default function MisPedidos() {
           className="campo" />
         <button className="boton bg-carbon text-[15px] text-white">Consultar</button>
       </form>
+      {reciente && !pedido && (
+        <button
+          type="button"
+          onClick={() => {
+            setCode(reciente.code);
+            setEmail(reciente.email);
+            void consultar(reciente.code, reciente.email);
+          }}
+          className="etiqueta mt-4 text-[13px] text-grafito underline underline-offset-4 hover:text-carbon"
+        >
+          Ver mi pedido reciente {reciente.code}
+        </button>
+      )}
       {error && <p role="alert" className="mt-5 text-brasa">{error}</p>}
       {pedido && (
         <section className="aparecer mt-10 rounded-lg border border-bruma" aria-label={`Pedido ${pedido.code}`}>

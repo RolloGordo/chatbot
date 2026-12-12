@@ -37,10 +37,13 @@ export function MessageBubble({
   m,
   onRate,
   onRetry,
+  onResponder,
 }: {
   m: Mensaje;
   onRate: (m: Mensaje, r: -1 | 1) => void;
   onRetry: (m: Mensaje) => void;
+  /** Solo en el último mensaje que espera confirmación: envía la respuesta del cliente. */
+  onResponder?: (texto: string) => void;
 }) {
   const [verFuentes, setVerFuentes] = useState(false);
 
@@ -75,6 +78,16 @@ export function MessageBubble({
           <Texto t={m.text} />
         )}
       </div>
+      {onResponder && (
+        <div className="aparecer flex gap-2 pt-1">
+          <button onClick={() => onResponder("sí")} className="boton bg-carbon px-4 py-2.5 text-[13px] text-white">
+            Sí, confirmar
+          </button>
+          <button onClick={() => onResponder("no")} className="boton border border-carbon px-4 py-2.5 text-[13px] hover:bg-carbon hover:text-white">
+            No
+          </button>
+        </div>
+      )}
       {m.error && (
         <button onClick={() => onRetry(m)} className="etiqueta text-[13px] underline underline-offset-4">
           Reintentar

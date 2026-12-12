@@ -40,3 +40,28 @@ test("si el modelo está frío, muestra el aviso y permite reintentar", async ({
   await expect(chat.getByText("El asistente está iniciando. Intenta de nuevo en unos segundos.")).toBeVisible();
   await expect(chat.getByRole("button", { name: "Reintentar" })).toBeVisible();
 });
+
+test("el chat conoce el pedido recién comprado y ofrece botones para confirmar", async ({ page }) => {
+  const posts = await simularApi(page, sse([
+    ["meta", { conversation_id: "c1", intent: "cancel_order", tool: "preview_cancel", need: [], awaiting_confirmation: true, sources: [] }],
+    ["token", { t: "Puedo cancelar CF-1013 sin cargo. ¿Confirmas?" }],
+    ["done", { message_id: "m1", latency_ms: 900 }],
+  ]));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Agregar al carrito" }).first().click();
+  await page.goto("/checkout");
+  await page.getByLabel("Nombre completo").fill("Eva Paz");
+  await page.getByLabel("Correo electrónico").fill("demo9@comprafacil.pe");
+  await page.getByRole("button", { name: /Confirmar pedido/ }).click();
+  await expect(page.getByTestId("codigo-pedido")).toHaveText("CF-1013");
+
+  await page.getByRole("button", { name: "Pregúntale a Fácil" }).click();
+  const chat = page.getByRole("dialog", { name: "Chat con Fácil" });
+  await chat.getByRole("button", { name: "Quiero cancelar mi pedido CF-1013" }).click();
+  await expect(chat.getByText("Puedo cancelar CF-1013 sin cargo. ¿Confirmas?")).toBeVisible();
+  const chats = () => posts.filter((p) => p.url.endsWith("/chat")).map((p) => p.body as Record<string, unknown>);
+  expect(chats()[0].pedido_reciente).toEqual({ code: "CF-1013", email: "demo9@comprafacil.pe" });
+
+  await chat.getByRole("button", { name: "Sí, confirmar" }).click();
+  await expect.poll(() => chats().at(-1)?.message).toBe("sí");
+});

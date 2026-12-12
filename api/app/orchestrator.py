@@ -40,6 +40,8 @@ async def plan_turn(state: ConversationState, message: str, repo: Repo, now: dat
                 tr = tools.do_cancel(repo, st.order_code, st.email, "solicitado por el cliente en el chat")
             else:
                 tr = tools.do_refund(repo, st.order_code, st.email, "solicitado por el cliente en el chat", now)
+                if tr.ok:
+                    st.refund_code = tr.data["refund"]["code"]
             return TurnPlan(st, st.intent, tr)
         if slots.is_negative(message):
             return TurnPlan(st, st.intent, None, ["accion_cancelada"])
@@ -66,7 +68,9 @@ async def plan_turn(state: ConversationState, message: str, repo: Repo, now: dat
         return TurnPlan(st, None, None, ["aclaracion"])
     st.intent = intent
 
-    # 4. Datos faltantes.
+    # 4. Datos faltantes. El estado de un reembolso también se encuentra a partir del pedido.
+    if intent == "track_refund" and not st.refund_code and st.order_code and st.email:
+        st.refund_code = tools.refund_code_for_order(repo, st.order_code, st.email)
     need = [s for s in REQUIRED_SLOTS.get(intent, []) if not _slot(st, s)]
     if need:
         return TurnPlan(st, intent, None, need)

@@ -8,9 +8,16 @@ from pydantic import BaseModel, Field
 EMAIL = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
 
+class PedidoRef(BaseModel):
+    """Último pedido que el usuario compró o consultó en la web (lo guarda su navegador)."""
+    code: str = Field(pattern=r"^CF-\d{4,6}$")
+    email: str = Field(pattern=EMAIL, max_length=120)
+
+
 class ChatIn(BaseModel):
     conversation_id: str | None = None
     message: str = Field(min_length=1, max_length=1000)
+    pedido_reciente: PedidoRef | None = None
 
 
 class FeedbackIn(BaseModel):
