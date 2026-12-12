@@ -1,4 +1,10 @@
+import Image from "next/image";
+
+import fotos from "@/content/fotos.json";
 import type { Categoria } from "@/lib/api";
+
+type Foto = { src: string; alt: string; autor: string; url: string; color: string | null };
+const FOTOS = fotos as Record<string, Foto>;
 
 /*
  * Placa de estudio provisional: dibujo lineal en carbón sobre fondo niebla, con la línea del piso del estudio.
@@ -37,7 +43,39 @@ function Dibujo({ c }: { c: Categoria }) {
   }
 }
 
-export function ProductArt({ category, className = "" }: { category: Categoria; className?: string }) {
+/**
+ * Foto de producto (1:1, radio 8 px). next/image sirve la escala justa para cada tamaño de pantalla.
+ * Sin foto, usa la placa de estudio dibujada.
+ */
+export function ProductArt({
+  category,
+  slug,
+  alt = "",
+  sizes = "(min-width: 1024px) 25vw, 50vw",
+  prioridad = false,
+  className = "",
+}: {
+  category: Categoria;
+  slug?: string;
+  alt?: string;
+  sizes?: string;
+  prioridad?: boolean;
+  className?: string;
+}) {
+  const foto = slug ? FOTOS[slug] : undefined;
+  if (foto)
+    return (
+      <div className={`relative overflow-hidden rounded-lg bg-niebla ${className}`} style={{ backgroundColor: foto.color ?? undefined }}>
+        <Image
+          src={foto.src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={prioridad}
+          className="object-cover transition-transform duration-700 ease-[var(--ease-salida)] group-hover:scale-[1.04]"
+        />
+      </div>
+    );
   return (
     <div className={`relative overflow-hidden rounded-lg bg-niebla ${className}`}>
       <svg

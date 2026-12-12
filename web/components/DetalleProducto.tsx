@@ -37,7 +37,7 @@ export function DetalleProducto({ slug }: { slug: string }) {
   const categoria = CATEGORIAS.find((c) => c.id === p.category)?.nombre;
   return (
     <article className="mx-auto grid max-w-[1440px] gap-12 px-5 py-12 md:grid-cols-2 md:px-10 lg:gap-20">
-      <ProductArt category={p.category} className="aparecer aspect-square" />
+      <ProductArt category={p.category} slug={p.slug} alt={p.name} sizes="(min-width: 768px) 50vw, 100vw" prioridad className="aparecer aspect-square" />
       <div className="flex flex-col justify-center">
         <nav className="etiqueta flex gap-2 text-[13px] text-grafito" aria-label="Ruta">
           <Link href="/" className="hover:text-carbon">Catálogo</Link>

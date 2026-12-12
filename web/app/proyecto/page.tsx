@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Mermaid } from "@/components/Mermaid";
+import fotos from "@/content/fotos.json";
 import datos from "@/content/proyecto.json";
 
 export const metadata: Metadata = { title: "Cómo funciona" };
@@ -183,6 +184,13 @@ export default function Proyecto() {
             </li>
           ))}
         </ul>
+        {Object.keys(fotos).length > 0 && (
+          <p className="pt-6 text-[13px] leading-relaxed text-grafito">
+            Fotos de producto de{" "}
+            <a href="https://www.pexels.com" target="_blank" rel="noreferrer" className="underline underline-offset-2">Pexels</a>:{" "}
+            {[...new Set(Object.values(fotos as Record<string, { autor: string }>).map((f) => f.autor))].join(", ")}.
+          </p>
+        )}
       </section>
     </>
   );

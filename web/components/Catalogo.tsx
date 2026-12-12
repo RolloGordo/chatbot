@@ -18,7 +18,7 @@ function Tarjeta({ p }: { p: Producto }) {
     <li className="revelar flex flex-col">
       <Link href={`/producto/${p.slug}`} className="group">
         <div className="relative">
-          <ProductArt category={p.category} className="aspect-square" />
+          <ProductArt category={p.category} slug={p.slug} className="aspect-square" />
           {agotado && (
             <span className="etiqueta absolute left-2 top-2 rounded-full bg-peltre px-2 py-0.5 text-[12px] text-white">Agotado</span>
           )}

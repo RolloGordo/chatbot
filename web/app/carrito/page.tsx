@@ -21,7 +21,7 @@ export default function Carrito() {
           <ul className="mt-10 divide-y divide-bruma border-y border-bruma">
             {lineas.map((l) => (
               <li key={l.slug} className="flex flex-wrap items-center gap-5 py-5">
-                {l.category && <ProductArt category={l.category} className="size-20 shrink-0" />}
+                {l.category && <ProductArt category={l.category} slug={l.slug} sizes="80px" className="size-20 shrink-0" />}
                 <Link href={`/producto/${l.slug}`} className="min-w-0 flex-1 text-[16px] underline-offset-4 hover:underline">{l.name}</Link>
                 <label className="flex items-center gap-2 text-[14px] text-grafito">
                   Cantidad
