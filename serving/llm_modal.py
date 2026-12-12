@@ -22,6 +22,7 @@ image = (
     .entrypoint([])
     .uv_pip_install("vllm==0.13.0", "huggingface-hub==0.36.0")
     .env({"HF_XET_HIGH_PERFORMANCE": "1", "MODEL_ID": MODEL_ID})
+    .add_local_file("serving/plantilla_chat.jinja", "/root/plantilla_chat.jinja")
 )
 hf_cache = modal.Volume.from_name("hf-cache", create_if_missing=True)
 vllm_cache = modal.Volume.from_name("vllm-cache", create_if_missing=True)
@@ -54,6 +55,9 @@ class Servidor:
             "--enforce-eager",  # arranque en frío más rápido
             "--uvicorn-log-level", "warning",
         ]
+        # El modelo ajustado se entrenó con un bloque <think></think> vacío al inicio de cada respuesta.
+        if os.environ["MODEL_ID"].startswith("FabrizzioSV/"):
+            cmd += ["--chat-template", "/root/plantilla_chat.jinja"]
         # La clave va por variable de entorno (con --api-key vLLM la imprime en los logs).
         env = {**os.environ, "VLLM_API_KEY": os.environ["LLM_API_KEY"]}
         self.proceso = subprocess.Popen(cmd, env=env)

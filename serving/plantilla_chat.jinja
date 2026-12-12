@@ -1,0 +1,9 @@
+{#- Plantilla de Fácil: igual a la del entrenamiento (Qwen3 de Unsloth), que antepone un bloque de razonamiento
+    vacío a la respuesta final del asistente. Aquí ese bloque se escribe en la apertura del turno, así el modelo
+    empieza directamente con el texto de la respuesta. -#}
+{%- for message in messages %}
+{{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>\n' }}
+{%- endfor %}
+{%- if add_generation_prompt %}
+{{- '<|im_start|>assistant\n<think>\n\n</think>\n\n' }}
+{%- endif %}

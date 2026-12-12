@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { Mermaid } from "@/components/Mermaid";
 import fotos from "@/content/fotos.json";
@@ -135,6 +136,21 @@ export default function Proyecto() {
             ))}
           </dl>
           <Mermaid code={PIPELINE} titulo="Tubería de datos y ajuste fino" />
+          {entrenamiento && (
+            <figure className="rounded-lg bg-white p-5 text-carbon">
+              <Image
+                src="/curva_perdida.png"
+                alt="Curva de pérdida: entrenamiento y validación bajan de forma pareja hasta 0,25 en el paso 428"
+                width={1037}
+                height={645}
+                sizes="(min-width: 1024px) 900px, 100vw"
+                className="mx-auto h-auto w-full max-w-4xl"
+              />
+              <figcaption className="etiqueta mt-4 border-t border-bruma pt-3 text-[13px] text-grafito">
+                Curva de pérdida del ajuste QLoRA (Colab T4, 2 épocas)
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 

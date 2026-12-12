@@ -1,0 +1,10 @@
+{
+  "minutos": 121.5,
+  "vram_pico_gb": 10.39,
+  "train_loss": 0.336,
+  "eval_loss": 0.2497,
+  "pasos": 428,
+  "filas_train": 3236,
+  "filas_val": 183,
+  "wandb_url": "https://forge.coreweave.com/wandb/rollogordo-antenor-orrego-private-university/comprafacil-qlora/runs/2hdan9eq"
+}

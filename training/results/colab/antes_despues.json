@@ -1,0 +1,74 @@
+[
+  {
+    "intent": "recover_password",
+    "cliente": "tengo una duda con el recuperado del PIN",
+    "referencia": "Hola, por este chat no puedo ayudarte con la recuperación del PIN. Para asistencia personalizada, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te dé el número para llamar?",
+    "base": "¡Hola! Para recuperar tu PIN de acceso a CompraFácil, debes contactarte directamente con nosotros. Puedes hacerlo llamando al (044) 555-0123 o enviándonos un correo a soporte@comprafacil.pe, donde un asesor te ayudará paso a paso.  \n\n¿Te gustaría que te ayude a redactar un mensaje o llamada? Solo dime un poco más sobre tu situación. 😊",
+    "seg_base": 10.55,
+    "ajustado": "</tool_call>\n\n</tool_call>\n\nHola, para recuperar tu PIN, necesitas acceder a la página web comprafacil.pe, ir a \"Mis pedidos\" y usar tu código CF y correo. Si no logras ingresar, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, donde te ayudarán con gusto. ¿Te gustaría que te ayude a revisar tu código CF o correo?",
+    "seg_ajustado": 5.3
+  },
+  {
+    "intent": "review",
+    "cliente": "ayuda para dar un comentario sobre su empresa",
+    "referencia": "¡Gracias por querer compartir tu opinión! Por este chat no podemos recibir comentarios directamente, pero puedes enviarnos tu feedback al (044) 555-0123 o por correo a soporte@comprafacil.pe. Estamos atentos de lunes a sábado de 9:00 a 19:00. Tu opinión nos ayuda a mejorar. ¿Te gustaría dejarnos un detalle breve sobre tu experiencia?",
+    "base": "¡Claro que sí! Aquí tienes un ejemplo de comentario positivo que puedes usar o adaptar:  \n\n\"Comprafácil Trujillo es una tienda confiable y cómoda para comprar productos para el hogar. Los productos son de buena calidad, el envío es rápido y el servicio es amable. ¡Recomiendo mucho!\"  \n\n¿Quieres que lo adapte a un caso específico (por ejemplo, producto, servicio, entrega)? Puedo ayudarte a personalizarlo. 😊",
+    "seg_base": 3.53,
+    "ajustado": "<think>\n\n</think>\n\n¡Gracias por querer compartir tu opinión! Por este chat no podemos gestionar comentarios directamente, pero te invitamos a contactarnos por teléfono al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ahí podrás dejar tu feedback con gusto. ¡Tu opinión nos ayuda a mejorar!",
+    "seg_ajustado": 4.93
+  },
+  {
+    "intent": "edit_account",
+    "cliente": "modificando cuenta gold",
+    "referencia": "Hola, por este chat no podemos gestionar cambios en cuentas de usuario, como la cuenta Gold. Para modificar tu información, te recomendamos contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te orientemos con algún detalle específico?",
+    "base": "Actualmente, CompraFácil Trujillo no tiene sistema de cuentas ni opciones para modificar perfiles o beneficios como \"Cuenta Gold\". No se puede cambiar ni actualizar este tipo de plan en línea.  \n\nTe sugiero que contactes directamente a atención humana al (044) 555-0123 o por correo a soporte@comprafacil.pe para consultar si tienes opciones de membresía o beneficios especiales.  \n\n¿Te gustaría que te ayude a buscar algún producto o revisar tu pedido en \"Mis pedidos\"?",
+    "seg_base": 3.98,
+    "ajustado": "</tool_call>\n\n</tool_call>\n\nHola, por este chat no puedo ayudarte a modificar tu cuenta gold. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Saludos!",
+    "seg_ajustado": 4.79
+  },
+  {
+    "intent": "contact_human_agent",
+    "cliente": "necesito ayuda para hablar con alguien",
+    "referencia": "¡Hola! Por este chat no puedo gestionar la conexión con un agente humano, pero te puedo ayudar a contactarlos. Puedes llamar al (044) 555-0123 o escribir a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¿Te gustaría que te comparta el número o el correo de nuevo?",
+    "base": "¡Claro que sí! Para hablar con un agente de atención humana, puedes contactarnos de lunes a sábado de 9:00 a 19:00 al (044) 555-0123 o por correo a soporte@comprafacil.pe. Estamos aquí para ayudarte. ¿Te gustaría que te ayude con algo específico antes de contactarlos?",
+    "seg_base": 3.2,
+    "ajustado": "<think>\n\n</think>\n\n¡Claro que sí! Para atenderte mejor, puedes comunicarte con nuestro equipo humano de lunes a sábado de 9:00 a 19:00 al (044) 555-0123 o por correo a soporte@comprafacil.pe. Estamos aquí para ayudarte. ¿En qué te puedo apoyar?",
+    "seg_ajustado": 4.98
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "cliente": "Hola, quiero saber si hay cargo por cancelar mi pedido CF-5509, que está en preparación. Mi correo es rosa.mendoza42@hotmail.com.",
+    "referencia": "Hola Rosa, tu pedido CF-5509 está en preparación, así que sí hay un cargo por cancelación: el 5 % del total, que es S/ 12.44. Si confirmas, te descontaremos ese monto. ¿Quieres proceder con la cancelación? Responde 'sí' si estás de acuerdo.",
+    "base": "Hola Rosa, gracias por contactarnos. Sí, tu pedido CF-5509 está en preparación y por eso **sí aplica el cargo por cancelación**. El monto es el **5 % del total**, que es S/ 12.44 (con un mínimo de S/ 5.00, por lo que en este caso se aplica exactamente ese monto).  \n\n¿Quieres confirmar la cancelación ahora? Solo responde **\"sí\"** y te confirmamos el cargo y el proceso. Si prefieres esperar, también puedes solicitar una devolución en otro momento. ¿Cómo te gustaría proceder?",
+    "seg_base": 5.2,
+    "ajustado": "<think>\n\n</think>\n\nHola Rosa, tu pedido CF-5509 está en preparación y sí tiene un cargo por cancelación de S/ 12.44 (5% del total, con mínimo de S/ 5.00). Si confirmas la cancelación, se descontará este monto. ¿Quieres proceder con la cancelación? Responde 'sí' si es así.",
+    "seg_ajustado": 4.24
+  },
+  {
+    "intent": "check_invoice",
+    "cliente": "¿puedo ver la factura #12588?",
+    "referencia": "Hola, para ayudarte con la factura #12588, necesito que me confirmes tu correo electrónico asociado al pedido. Así puedo verificarla y enviarte la información. Recuerda que solo podemos gestionar esto por contacto directo. ¿Puedes darme tu correo?",
+    "base": "Hola, para ayudarte a ver la factura #12588, necesito que me indiques tu correo electrónico asociado al pedido. Así puedo orientarte mejor. Recuerda que desde este chat no puedo mostrar facturas directamente, pero con tu correo te puedo ayudar a localizarla. ¿Me puedes compartir tu correo?",
+    "seg_base": 2.61,
+    "ajustado": "</tool_call>\n\n</tool_call>\n\nHola, para ayudarte con la factura #12588, necesito que me indiques tu correo electrónico asociado al pedido. Así puedo verificarla en nuestro sistema. Recuerda que solo podemos gestionar esto por este canal con tu correo. ¿Me lo puedes compartir?",
+    "seg_ajustado": 2.85
+  },
+  {
+    "intent": "edit_account",
+    "cliente": "quiero ayuda para modificar mis datos de usuario",
+    "referencia": "Hola, por este chat no puedo modificar tus datos de usuario. Para ayudarte con eso, te recomiendo contactar a nuestro equipo de atención humana al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te guiarán paso a paso. ¿Te gustaría que te ayude a localizar el número o correo?",
+    "base": "Actualmente, CompraFácil Trujillo no tiene sistema de cuentas de usuario ni permite modificar datos personales. No se pueden editar pedidos ni información de contacto directamente en línea.  \n\nSi necesitas cambiar tu información de contacto, te sugiero que nos lo indiques y te ayudamos a actualizarlo por correo o teléfono.  \n\n¿Te gustaría que te ayude a contactar a atención humana para hacer esta modificación? Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe.  \n\n¿Cómo te gustaría proceder?",
+    "seg_base": 4.63,
+    "ajustado": "<think>\n\n</think>\n\nHola, por este chat no puedo ayudarte a modificar tus datos de usuario. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Saludos!",
+    "seg_ajustado": 3.71
+  },
+  {
+    "intent": "newsletter_subscription",
+    "cliente": "ayuda para cancelar la suscripción al boletín corporativo",
+    "referencia": "Hola, por este chat no puedo gestionar la cancelación de suscripciones al boletín. Te recomiendo contactar directamente al soporte por teléfono al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te ayudarán con tu solicitud. ¡Saludos!",
+    "base": "Actualmente, CompraFácil Trujillo no ofrece suscripciones al boletín corporativo. No hay un proceso de cancelación para este servicio.  \n\nSi deseas, puedo ayudarte a buscar otro producto o servicio en nuestro catálogo.  \n\n¿Te gustaría que te ayude con algo más? 😊",
+    "seg_base": 2.45,
+    "ajustado": "<think>\n\n</think>\n\nHola, por este chat no podemos gestionar la cancelación de suscripciones al boletín. Para ayudarte con eso, te recomiendo contactar directamente al soporte por teléfono al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Saludos!",
+    "seg_ajustado": 3.73
+  }
+]

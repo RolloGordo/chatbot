@@ -87,6 +87,7 @@ imagen = (
     .entrypoint([])
     .uv_pip_install("vllm==0.13.0", "huggingface-hub==0.36.0", "rouge-score==0.1.2", "bert-score==0.3.13")
     .env({"HF_XET_HIGH_PERFORMANCE": "1"})
+    .add_local_file(str(Path(__file__).resolve().parents[1] / "serving" / "plantilla_chat.jinja"), "/root/plantilla_chat.jinja")
 )
 vols = {"/root/.cache/huggingface": modal.Volume.from_name("hf-cache", create_if_missing=True),
         "/root/.cache/vllm": modal.Volume.from_name("vllm-cache", create_if_missing=True)}
@@ -100,11 +101,14 @@ def generar(modelo: str, conversaciones: list[list[dict]], n_latencia: int = 20)
 
     llm = vllm.LLM(model=modelo, max_model_len=4096, gpu_memory_utilization=0.85)
     params = vllm.SamplingParams(**GEN)
-    textos = [o.outputs[0].text.strip() for o in llm.chat(conversaciones, sampling_params=params, use_tqdm=False)]
+    # El modelo ajustado usa la misma plantilla que en producción (bloque <think></think> vacío ya abierto).
+    plantilla = open("/root/plantilla_chat.jinja").read() if modelo.startswith("FabrizzioSV/") else None
+    salidas = llm.chat(conversaciones, sampling_params=params, use_tqdm=False, chat_template=plantilla)
+    textos = [re.sub(r"^(?:\s*</?(?:think|tool_call)>)+\s*", "", o.outputs[0].text).strip() for o in salidas]
     lat = []
     for c in conversaciones[:n_latencia]:  # latencia de una solicitud aislada (como en producción)
         t0 = time.time()
-        llm.chat([c], sampling_params=params, use_tqdm=False)
+        llm.chat([c], sampling_params=params, use_tqdm=False, chat_template=plantilla)
         lat.append(time.time() - t0)
     return {"textos": textos, "latencias": lat}
 

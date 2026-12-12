@@ -3,9 +3,22 @@
     "repositorio": "https://github.com/RolloGordo/chatbot",
     "dataset": "https://huggingface.co/datasets/FabrizzioSV/bitext-comprafacil-es",
     "modelo": "https://huggingface.co/FabrizzioSV/qwen3-4b-comprafacil-es",
-    "wandb": null
+    "wandb": "https://forge.coreweave.com/wandb/rollogordo-antenor-orrego-private-university/comprafacil-qlora/runs/2hdan9eq"
   },
-  "dataset": { "bitext_muestra": 3330, "bitext_traducidos": 3238, "sinteticos": 364, "train": 3236, "val": 183, "test": 183 },
-  "entrenamiento": null,
+  "dataset": {
+    "bitext_muestra": 3330,
+    "bitext_traducidos": 3238,
+    "sinteticos": 364,
+    "train": 3236,
+    "val": 183,
+    "test": 183
+  },
+  "entrenamiento": {
+    "Pérdida de validación final": "0,250",
+    "Pérdida de entrenamiento": "0,336",
+    "Pasos (2 épocas)": 428,
+    "Minutos en GPU T4": "122",
+    "VRAM pico (GB)": "10,4"
+  },
   "evaluacion": null
 }
