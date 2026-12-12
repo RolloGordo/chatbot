@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -77,8 +78,9 @@ def _refund(rng, order: Order, status: str) -> Refund:
                   approved_at=NOW - timedelta(days=1) if status in ("aprobado", "reembolsado") else None)
 
 
-def _esc(intent, caso, tipo, tr, order=None, email=None, refund_code=None, awaiting=False, confirm=None):
+def _esc(intent, caso, tipo, tr, order=None, email=None, refund_code=None, awaiting=False, confirm=None, prev=None):
     return {"intent": intent, "caso": caso, "tipo": tipo, "tool_result": tr.to_dict() if tr else None,
+            "preview_result": prev.to_dict() if prev else None,
             "codigo": order.code if order else None, "email": email or (order.email if order else None),
             "refund_code": refund_code, "awaiting_confirmation": awaiting, "confirmacion_usuario": confirm}
 
@@ -114,8 +116,10 @@ def generar_escenarios(seed: int = 42) -> list[dict]:
             o = _orden(rng, "pagado")
         email = _cliente(rng)[1] if caso == "no_encontrado" else o.email
         if caso == "ejecutado":
-            tr = tools.do_cancel(_repo(o), o.code, email, "cliente")
-            esc.append(_esc("cancel_order", caso, "ejecutar", tr, o, email, confirm=rng.choice(AFIRMATIVOS)))
+            repo = _repo(o)
+            prev = tools.preview_cancel(repo, o.code, email)
+            tr = tools.do_cancel(repo, o.code, email, "cliente")
+            esc.append(_esc("cancel_order", caso, "ejecutar", tr, o, email, confirm=rng.choice(AFIRMATIVOS), prev=prev))
         else:
             tr = tools.preview_cancel(_repo(o), o.code, email)
             esc.append(_esc("cancel_order", caso, "preview", tr, o, email, awaiting=caso == "cancelable"))
@@ -149,8 +153,9 @@ def generar_escenarios(seed: int = 42) -> list[dict]:
         email = _cliente(rng)[1] if caso == "no_encontrado" else o.email
         repo = _repo(o, refunds)
         if caso == "ejecutado":
+            prev = tools.preview_refund(repo, o.code, email, NOW)
             tr = tools.do_refund(repo, o.code, email, "cliente", NOW)
-            esc.append(_esc("get_refund", caso, "ejecutar", tr, o, email, confirm=rng.choice(AFIRMATIVOS)))
+            esc.append(_esc("get_refund", caso, "ejecutar", tr, o, email, confirm=rng.choice(AFIRMATIVOS), prev=prev))
         else:
             tr = tools.preview_refund(repo, o.code, email, NOW)
             esc.append(_esc("get_refund", caso, "preview", tr, o, email, awaiting=caso == "elegible"))
@@ -199,13 +204,16 @@ Escribe en español peruano natural:
   (estado, fechas, montos, códigos exactamente como aparecen; montos con el formato S/ 123.45). Si "found" es false,
   explica que no se encontró un pedido con esos datos y pide verificar el código y el correo, sin revelar nada más.
   Si hay acción pendiente de confirmación, resume la acción y el cargo o monto y pide responder "sí".
+  Pide responder "sí" SOLO si el CONTEXTO tiene "Acción pendiente de confirmación"; si no la tiene y el cliente
+  podría querer cancelar o pedir un reembolso, dile que puede solicitártelo.
   Si la acción se ejecutó, confirma con los datos exactos y el siguiente paso. Si no es posible, explica el motivo
   según las políticas y ofrece la alternativa. No inventes enlaces, plazos ni canales que no estén en el contexto.
 
 Responde ÚNICAMENTE con JSON: {claves}"""
 
-EXTRA_EJECUTAR = ('- "confirmacion": el mensaje ANTERIOR de Fácil, en el que resumió la acción (cancelación o '
-                  'reembolso, con cargo o monto) y pidió al cliente confirmar con "sí". No digas que ya se hizo.')
+EXTRA_EJECUTAR = ('- "confirmacion": el mensaje ANTERIOR de Fácil, escrito con los DATOS PREVIOS (antes de ejecutar): '
+                  'resume la acción que se HARÁ (cancelación con su cargo, o reembolso con su monto) y pide al cliente '
+                  'confirmar respondiendo "sí". Usa tiempo futuro: todavía NO se hizo nada.')
 
 
 def _prompt(e: dict, ctx: str) -> list[dict]:
@@ -217,9 +225,12 @@ def _prompt(e: dict, ctx: str) -> list[dict]:
     if ejecutar:
         esc["nota"] = (f"El cliente ya pidió la acción y Fácil pidió confirmación; el último mensaje del cliente es "
                        f"'{e['confirmacion_usuario']}'. 'user' es el primer mensaje del cliente (la solicitud).")
+    previos = ""
+    if ejecutar:
+        previos = "\n\nDATOS PREVIOS (para 'confirmacion'):\n" + json.dumps(e["preview_result"], ensure_ascii=False, indent=2)
     return [{"role": "system", "content": INSTRUCCION.format(extra=EXTRA_EJECUTAR if ejecutar else "", claves=claves)},
             {"role": "user", "content": json.dumps({"ESCENARIO": esc}, ensure_ascii=False, indent=2)
-             + "\n\nCONTEXTO:\n" + ctx}]
+             + previos + "\n\nCONTEXTO (para 'response'):\n" + ctx}]
 
 
 def a_fila(e: dict, ctx: str, out: dict) -> dict:
@@ -232,11 +243,20 @@ def a_fila(e: dict, ctx: str, out: dict) -> dict:
     return {"messages": msgs, "intent": e["intent"], "source": "sintetico", "caso": e["caso"]}
 
 
+_PASADO = re.compile(r"\b(he (solicitado|registrado|cancelado|procesado|iniciado)|ya (fue|está|ha sido)|"
+                     r"ha sido (cancelado|registrad|procesad))", re.I)
+
+
 def _valido(e: dict, out: dict | None) -> list[str]:
     if not out:
         return ["json"]
     probs = validar_ejemplo({"instruction": out["user"], "response": out["response"],
                              **({"tool_data": e["tool_result"]} if e["tool_result"] else {})})
+    if "confirmacion" in out:
+        probs += [p for p in validar_ejemplo({"instruction": out["user"], "response": out["confirmacion"],
+                                              "tool_data": e["preview_result"]}) if p != "idioma"]
+        if _PASADO.search(out["confirmacion"]):
+            probs.append("confirmacion_prematura")
     for k in ("codigo", "refund_code", "email"):
         if e.get(k) and e[k].lower() not in out["user"].lower():
             probs.append(f"falta_{k}")

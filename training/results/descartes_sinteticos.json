@@ -1,0 +1,19 @@
+[
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "monto_inventado",
+      "falta_email"
+    ],
+    "salida": "{\n  \"user\": \"Hola, quiero cancelar mi pedido CF-9151, que está en estado pagado. ¿Se puede hacer?\",\n  \"confirmacion\": \"Sí, confirmo que tu pedido CF-9151 será cancelado. Se aplicará un cargo por cancelación de S/ 13.48, y el reembolso se hará en un plazo de 5 a 7 días hábiles. ¿Confirmas con 'sí'?\",\n  \"response\": \"Ok, Diego. Tu pedido CF-9151 ya fue cancelado con éxito. Se descontó S/ 13.48 por el cargo de cancelación. El reembolso de S/ 256.02 se procesará en 5 a 7 días hábiles. ¡Gracias por tu confianza en CompraFácil Trujillo!\"\n}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar el pedido CF-2228 que hice el 9 de diciembre. Ya pagué, pero ya no lo necesito. ¿Puedes ayudarme?\", \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-2228 (S/ 134.70). No hay cargo por cancelación. ¿Confirmas con 'sí'?\", \"response\": \"Listo, Martín. Tu pedido CF-2228 ha sido cancelado con éxito. No se aplicará ningún cargo. El reembolso de S/ 134.70 se procesará en 3 a 5 días hábiles. Te avisaré cuando esté disponible. ¿Necesitas algo más?\"}"
+  }
+]

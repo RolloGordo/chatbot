@@ -1,1 +1,646 @@
-[]
+[
+  {
+    "id": "bx-check_invoice-011",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"muestra la factura {{Factura Número}}\", \"response\": \"Hola, para ayudarte con la factura, necesito que me indiques el número de factura y tu correo electrónico. Así puedo verificarla en nuestros registros. Recuerda que solo podemos gestionar esto por teléfono o correo. ¿Puedes darme esos datos?\"}"
+  },
+  {
+    "id": "bx-create_account-009",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para abrir mi cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a crear una cuenta. Para asistencia con tu cuenta, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Nos vemos pronto!\"}"
+  },
+  {
+    "id": "bx-create_account-010",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿me puedes ayudar a abrir una cuenta de tipo {{Account Category}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a crear una cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Quedo atento si necesitas más orientación!\"}"
+  },
+  {
+    "id": "bx-create_account-014",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"abrir cuenta {{Tipo de cuenta}}\", \"response\": \"Hola, por este chat no puedo ayudarte a abrir una cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Quedo atento si necesitas otra ayuda!\"}"
+  },
+  {
+    "id": "bx-create_account-018",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero crear una cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos crear cuentas. Si necesitas ayuda con eso, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, donde te atenderán de lunes a sábado de 9:00 a 19:00. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-create_account-024",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero saber más sobre cómo crear una cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos ayudarte a crear una cuenta, ya que no tenemos registro de usuarios ni cuentas en línea. Si necesitas más información, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de orientarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-create_account-032",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"abrir otra cuenta de {{Account Category}}\", \"response\": \"Hola, por este chat no podemos gestionar el registro de cuentas ni crear nuevas cuentas. Si necesitas abrir una cuenta, te recomiendo contactarnos al teléfono (044) 555-0123 o por correo a soporte@comprafacil.pe, donde un agente te ayudará con gusto. ¡Estamos disponibles de lunes a sábado de 9:00 a 19:00!\"}"
+  },
+  {
+    "id": "bx-create_account-039",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"abrir una cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a abrir una cuenta. Si necesitas crear una cuenta, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con gusto.\"}"
+  },
+  {
+    "id": "bx-create_account-040",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"abrir cuenta {{Account Category}} para mi esposa\", \"response\": \"Hola, por este chat no puedo abrir cuentas ni gestionar registros. Si necesitas ayuda con una cuenta, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, donde te atenderán de lunes a sábado de 9:00 a 19:00. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-create_account-054",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito una cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no podemos crear cuentas de usuario. Si quieres abrir una cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te dé más detalles sobre cómo proceder?\"}"
+  },
+  {
+    "id": "bx-create_account-061",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito crear una cuenta {{Account Category}}, ¿cómo hago?\", \"response\": \"Hola, por este chat no podemos crear cuentas, pero te puedo ayudar con atención humana. Llámanos al (044) 555-0123 o escríbenos a soporte@comprafacil.pe de lunes a sábado de 9:00 a 19:00. Así te orientamos mejor. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-create_account-067",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no puedo crear una cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos ayudarte a crear una cuenta. Si necesitas ayuda con eso, te recomiendo contactarnos al (044) 555-0123 o escribiéndonos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te oriente con algún detalle para tu llamado?\"}"
+  },
+  {
+    "id": "bx-create_account-072",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero saber cómo crear una cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos ayudarte a crear una cuenta, ya que no tenemos registro ni inicio de sesión en la web. Para cualquier consulta sobre cuentas, te recomendamos contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Nos encargamos de ayudarte con gusto!\"}"
+  },
+  {
+    "id": "bx-create_account-077",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"crear cuenta {{Tipo de cuenta}}\", \"response\": \"Hola, por este chat no podemos crear cuentas. Si necesitas crear una cuenta, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, donde te ayudarán con gusto. Estamos disponibles de lunes a sábado de 9:00 a 19:00. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-create_account-098",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero saber más sobre abrir una cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no podemos ayudarte a abrir una cuenta, ya que no tenemos registro ni inicio de sesión en la web. Si necesitas más información, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán encantados de orientarte. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-create_account-107",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"otra cuenta {{Account Category}} para mi papá\", \"response\": \"Hola, por este chat no puedo crear cuentas nuevas. Si necesitas ayuda con eso, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te pueden orientar mejor. ¿Te gustaría que te ayude con algo más?\"}"
+  },
+  {
+    "id": "bx-delete_account-001",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"ya no uso la cuenta {{Account Type}}, quiero ayuda para eliminarla\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas ayuda con eso, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podemos orientarte mejor. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-delete_account-012",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"ya no necesito mi cuenta {{Account Category}}, quiero cancelarla\", \"response\": \"Hola, por este chat no podemos gestionar la cancelación de cuentas. Si necesitas ayuda con eso, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podemos ayudarte mejor. ¿Te gustaría que te oriente con algún detalle para tu llamado?\"}"
+  },
+  {
+    "id": "bx-delete_account-020",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"eliminar cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas ayuda con eso, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te orientemos sobre el proceso?\"}"
+  },
+  {
+    "id": "bx-delete_account-022",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no uso mi cuenta de {{Account Category}}, quiero cerrarla\", \"response\": \"Hola, gracias por tu mensaje. Por este chat no podemos gestionar el cierre de cuentas. Para ayudarte con eso, te recomiendo contactarnos al teléfono (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podemos atenderte personalmente. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-023",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿qué necesito hacer para eliminar la cuenta {{Account Type}}?\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas eliminar tu cuenta, te recomiendo contactarnos directamente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos atentos para ayudarte con eso. ¿Te gustaría que te oriente con algún detalle para tu llamado?\"}"
+  },
+  {
+    "id": "bx-delete_account-028",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"Nunca uso mi cuenta {{Account Type}}, no sé cómo cerrarla\", \"response\": \"Hola, por este chat no podemos gestionar el cierre de cuentas. Si necesitas cerrar tu cuenta, te recomiendo contactar directamente a nuestro equipo de soporte al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te ayudarán con el proceso. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-delete_account-047",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé qué hacer pa eliminar mi cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a eliminar tu cuenta. Para gestionar eso, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ahí podrán atenderte personalmente. ¿Te gustaría que te dé el número o el correo para que lo anotes?\"}"
+  },
+  {
+    "id": "bx-delete_account-049",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"nunca uso la cuenta {{Account Type}}, ¿me pueden ayudar a cancelarla?\", \"response\": \"Hola, por este chat no podemos gestionar la cancelación de cuentas. Si necesitas ayuda con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos atentos para ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-050",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"tengo problemas con la cancelación de mi cuenta {{Account Category}}\", \"response\": \"Hola, gracias por contactarnos. Lamentamos que tengas problemas con la cancelación de tu cuenta. Por este chat no podemos gestionar la eliminación de cuentas, pero te podemos ayudar con atención humana. Llámanos al (044) 555-0123 o escríbenos a soporte@comprafacil.pe de lunes a sábado de 9:00 a 19:00. ¡Estamos aquí para ayudarte!\"}"
+  },
+  {
+    "id": "bx-delete_account-051",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"No sé cómo puedo eliminar la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas ayuda con eso, te recomiendo contactarnos por teléfono al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así te atendemos personalmente. ¿Te gustaría que te ayude con los datos de contacto?\"}"
+  },
+  {
+    "id": "bx-delete_account-054",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"tengo un problema con la cancelación de mi cuenta {{Account Category}}\", \"response\": \"Hola, lamentablemente por este chat no podemos gestionar la cancelación de cuentas. Para ayudarte con eso, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podrán orientarte mejor. ¿Te gustaría que te ayude con los datos de contacto?\"}"
+  },
+  {
+    "id": "bx-delete_account-055",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"eliminar cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas ayuda con eso, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te orientemos con algún detalle específico?\"}"
+  },
+  {
+    "id": "bx-delete_account-057",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"eliminando mi cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas cancelar tu cuenta, te recomendamos contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos atentos para ayudarte con el proceso. ¿Te gustaría que te orientemos sobre qué datos necesitamos para atenderte?\"}"
+  },
+  {
+    "id": "bx-delete_account-069",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quitando cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Para ayudarte con eso, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-074",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"tengo un problema con la cancelación de mi cuenta {{Account Category}}\", \"response\": \"Hola, lamentamos que tengas problemas con tu cuenta. Por este chat no podemos gestionar la cancelación de cuentas. Te recomendamos contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te ayudarán con el proceso. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-076",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero saber cómo eliminar mi cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo gestionar la eliminación de cuentas. Para ayudarte con eso, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte sobre el proceso. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-081",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"cerrar cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo gestionar el cierre de cuentas. Para ayudarte con eso, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte con los pasos necesarios. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-089",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no uso mi cuenta {{Account Category}}, quiero ayuda para cerrarla\", \"response\": \"Hola, gracias por contactarnos. Por este chat no podemos gestionar el cierre de cuentas, ya que no tenemos acceso a registros de usuario ni cuentas en línea. Para ayudarte con esto, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte sobre el proceso. ¡Saludos!"
+  },
+  {
+    "id": "bx-delete_account-093",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"tengo un problema con la eliminación de mi cuenta {{Account Category}}\", \"response\": \"Hola, lamentablemente por este chat no puedo gestionar la eliminación de cuentas. Para ayudarte con eso, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte mejor. ¿Te gustaría que te ayude con los datos de contacto?\"}"
+  },
+  {
+    "id": "bx-delete_account-094",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no uso mi cuenta {{Account Type}} necesito ayuda para eliminarla\", \"response\": \"Hola, por este chat no podemos gestionar la eliminación de cuentas. Si necesitas ayuda con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te orientemos con algún detalle específico?\"}"
+  },
+  {
+    "id": "bx-delete_account-097",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero ayuda para eliminar mi cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo gestionar la eliminación de cuentas. Para ayudarte con eso, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte sobre el proceso. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delete_account-109",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"ya no uso mi cuenta de {{Account Category}}, ayúdame a cerrarla\", \"response\": \"Hola, por este chat no podemos gestionar el cierre de cuentas. Si necesitas ayuda con eso, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos atentos para orientarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delivery_options-001",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿se puede pedir desde {{Delivery City}}?\", \"response\": \"¡Claro que sí! Puedes hacer tu pedido desde cualquier ciudad, incluyendo {{Delivery City}}. Solo necesitas ingresar a comprafacil.pe, elegir tus productos y completar tu compra. Si necesitas ayuda con algo específico, dime y te ayudo. ¿Quieres que te guíe con el proceso?\"}"
+  },
+  {
+    "id": "bx-delivery_options-005",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿ustedes envían a {{Delivery Country}}?\", \"response\": \"Hola, por ahora solo enviamos a Perú. Si necesitas ayuda con algo más, dime y te ayudo con gusto. Puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00.\"}"
+  },
+  {
+    "id": "bx-delivery_options-031",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿se puede hacer un pedido desde {{País de entrega}}?\", \"response\": \"Hola, actualmente solo enviamos a direcciones dentro del Perú. Si tu dirección está fuera del país, no podemos procesar tu pedido por este medio. Para más detalles, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Estamos para ayudarte!\"}"
+  },
+  {
+    "id": "bx-delivery_options-049",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿puedo pedir desde {{Delivery Country}}?\", \"response\": \"Hola, por ahora solo enviamos pedidos dentro del Perú. Si estás en otro país, no podemos atenderte por este canal. Para más info, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Gracias por tu interés!\"}"
+  },
+  {
+    "id": "bx-delivery_options-055",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿puedo pedir desde {{Delivery Country}}?\", \"response\": \"Hola, por ahora solo enviamos a Perú. Si quieres, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe de lunes a sábado de 9:00 a 19:00 para más info. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-delivery_options-061",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿envían a {{Delivery City}}?\", \"response\": \"¡Claro que sí! Enviamos a todo el país. Si necesitas ayuda con tu pedido, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¿Quieres que te ayude con algo más?\"}"
+  },
+  {
+    "id": "bx-delivery_options-095",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿puedo pedir desde {{Delivery Country}}?\", \"response\": \"Hola, por ahora solo enviamos pedidos dentro del Perú. Si estás en otro país, lamentablemente no podemos atenderte por este canal. Para más detalles, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Gracias por tu interés!\"}"
+  },
+  {
+    "id": "bx-delivery_options-102",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿ya envían a {{Delivery Country}}?\", \"response\": \"Hola, por ahora solo enviamos a Perú. Si necesitas ayuda con algo más, dime y te ayudo con gusto. Puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00.\"}"
+  },
+  {
+    "id": "bx-edit_account-015",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"corregir información de mi cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a editar tu cuenta, ya que no tenemos acceso a cuentas de usuario ni registro. Para asistencia con tu información, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe. Estamos disponibles de lunes a sábado de 9:00 a 19:00. ¿Te gustaría que te ayude con el número o correo para contactarlos?\"}"
+  },
+  {
+    "id": "bx-edit_account-017",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"corrigiendo datos en mi cuenta tipo {{Account Type}}\", \"response\": \"Hola, por este chat no puedo editar tu cuenta ni los datos asociados. Para ayudarte con cambios en tu información, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podremos asistirte mejor. ¿Te gustaría que te dé el número o correo para contactarlos?\"}"
+  },
+  {
+    "id": "bx-edit_account-077",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"modificar cuenta {{Tipo de cuenta}}\", \"response\": \"Hola, por este chat no puedo ayudarte a modificar tu cuenta, ya que no tenemos acceso a cuentas de usuario ni a edición de datos en línea. Para asistencia personalizada, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¿Te gustaría que te ayude a redactar tu consulta para el soporte?\"}"
+  },
+  {
+    "id": "bx-edit_account-094",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"actualiza la info de mi cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo actualizar tu información de cuenta. Si necesitas cambiar algo, te recomiendo contactar directamente con nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te dé más detalles sobre cómo proceder?\"}"
+  },
+  {
+    "id": "bx-get_invoice-098",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero mi factura {{Invoice Number}} ¿me ayudas?\", \"response\": \"Claro, con gusto te ayudo a buscar tu factura. Por favor, comparte el número de factura y tu correo electrónico para verificar tu pedido. Recuerda que solo podemos gestionar esto por este canal con la información que nos brindas. Si necesitas más ayuda, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe de lunes a sábado de 9:00 a 19:00.\"}"
+  },
+  {
+    "id": "bx-switch_account-004",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé cómo cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta, ya que no tenemos registro de usuarios ni opciones de edición en línea. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente: al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Quedo atento si necesitas más orientación!\"}"
+  },
+  {
+    "id": "bx-switch_account-010",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"cómo cambio a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-013",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿cómo cambio a la cuenta {{Account Type}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con tu solicitud. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-016",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿cómo cambio a la cuenta {{Account Type}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta, ya que no tenemos registro de usuarios ni edición de cuentas en línea. Para gestionar tu cuenta, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte mejor. ¿Te gustaría que te ayude con los datos de contacto?\"}"
+  },
+  {
+    "id": "bx-switch_account-018",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"No sé qué tengo que hacer para cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te orientarán mejor. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-switch_account-019",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero ayuda para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para gestionar tu cuenta, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te podrán orientar mejor. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-020",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé cómo puedo cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta, ya que no tenemos registro de usuarios ni opciones de edición en línea. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente: por teléfono al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con tu solicitud. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-023",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿qué tengo que hacer para cambiar a la cuenta {{Account Type}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para gestionar tu tipo de cuenta, necesitas contactar directamente a nuestro equipo de atención humana. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Te ayudarán con lo que necesites. ¿Te gustaría que te dé más detalles sobre cómo contactarlos?\"}"
+  },
+  {
+    "id": "bx-switch_account-025",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"me puedes ayudar usando el perfil {{Account Type}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de perfil o gestionar cuentas. Si necesitas asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-027",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"cambiando a cuenta {{Tipo de cuenta}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Si necesitas asistencia con tu tipo de cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamar al (044) 555-0123 o escribir a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con tu solicitud. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-029",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿puedo usar el perfil {{Account Type}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de perfil o gestionar cuentas. Si necesitas ayuda con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-030",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito usar el perfil {{Account Category}}, ¿cómo hago?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de perfil o gestionar cuentas. Si necesitas asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-035",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"tengo que usar el perfil {{Account Type}}, ¿cómo lo hago?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de perfil o gestionar cuentas, ya que no tenemos registro ni inicio de sesión en línea. Para asesoría sobre tu cuenta, te recomiendo contactar directamente con nuestro equipo humano al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¿Te gustaría que te ayude a redactar tu consulta para ellos?\"}"
+  },
+  {
+    "id": "bx-switch_account-038",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"No sé cómo puedo cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te orientarán mejor. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-switch_account-039",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé qué tengo que hacer para cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con tu solicitud. ¡Gracias por tu confianza en CompraFácil!\"}"
+  },
+  {
+    "id": "bx-switch_account-042",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"ayuda para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para este trámite necesitas contactar directamente con nuestro equipo de atención humana. Puedes llamarnos al (044) 555-0123 o escribir a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Te atenderán con gusto. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-043",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé qué tengo que hacer para cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-048",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿puedo usar la cuenta {{Account Category}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta o gestionar tu tipo de cuenta. Si necesitas asistencia con eso, te recomiendo contactar a nuestro equipo humano al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-052",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿me puedes ayudar a usar la cuenta {{Account Category}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta o gestionar tu perfil. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-054",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"No sé cómo puedo cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistirte con tu solicitud, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podemos orientarte mejor. ¿Te parece si me indicas qué tipo de cuenta quieres cambiar?\"}"
+  },
+  {
+    "id": "bx-switch_account-055",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistirte con eso, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te dé más detalles sobre cómo contactarnos?\"}"
+  },
+  {
+    "id": "bx-switch_account-057",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero cambiar a la cuenta {{Account Category}} ¿me puedes ayudar?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistirte con tu solicitud, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podremos orientarte mejor. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-058",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé cómo cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta, ya que no tenemos acceso a cuentas de usuario ni registro en línea. Para gestionar tu cuenta, te recomiendo contactar directamente con nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podrán orientarte mejor. ¿Te gustaría que te ayude a encontrar los datos de contacto?\"}"
+  },
+  {
+    "id": "bx-switch_account-062",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"¿puedo cambiar a la cuenta {{Account Type}}?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Si necesitas asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te oriente con algún detalle específico?\"}"
+  },
+  {
+    "id": "bx-switch_account-064",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé qué hacer para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no podemos ayudarte a cambiar de cuenta, ya que no tenemos acceso a cuentas de usuario ni a opciones de registro. Para asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Estamos aquí para ayudarte!\"}"
+  },
+  {
+    "id": "bx-switch_account-067",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para usar la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a gestionar cuentas o cambiar de perfil. Para asistencia con tu cuenta, te recomiendo contactar directamente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos a tu caso. ¿Te gustaría que te ayude con algo más?\"}"
+  },
+  {
+    "id": "bx-switch_account-069",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te orientarán mejor. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-switch_account-074",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-076",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para usar el perfil {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de perfil o gestionar cuentas. Si necesitas asistencia con tu cuenta, te recomiendo contactar directamente al (044) 555-0123 o escribir a soporte@comprafacil.pe, donde te atenderán de lunes a sábado de 9:00 a 19:00. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-077",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero cambiar a la cuenta {{Account Type}} necesito ayuda\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. Para asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-switch_account-081",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"no sé cómo puedo cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistirte con tu solicitud, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos te guiarán con lo que necesitas. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-085",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con tu solicitud. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-087",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero cambiar a la cuenta {{Account Type}}, ¿me pueden ayudar?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamarnos al (044) 555-0123 o escribirnos a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te oriente con algún detalle para tu llamado?\"}"
+  },
+  {
+    "id": "bx-switch_account-089",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"ayúdame a cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¡Quedo atento si necesitas más orientación!\"}"
+  },
+  {
+    "id": "bx-switch_account-090",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero ayuda para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta, ya que no tenemos acceso a cuentas de usuario ni a opciones de registro. Para asistirte con tu solicitud, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Así podremos orientarte mejor. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-094",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para cambiar a la cuenta {{Account Category}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta. Para asistencia con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente. Puedes llamar al (044) 555-0123 o escribir a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para ayudarte con tu solicitud. ¡Saludos!\"}"
+  },
+  {
+    "id": "bx-switch_account-095",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"quiero usar el perfil {{Account Type}}, ¿cómo hago?\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de perfil, ya que no tenemos cuentas de usuario ni registro en línea. Si necesitas asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te orientemos con algún detalle específico?\"}"
+  },
+  {
+    "id": "bx-switch_account-096",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"No sé cómo cambiar a la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de cuenta, ya que no tenemos registro de usuarios ni edición de cuentas en línea. Te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Ellos podrán orientarte mejor. ¿Te gustaría que te dé los datos de contacto nuevamente?\"}"
+  },
+  {
+    "id": "bx-switch_account-098",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"usando cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a cambiar de tipo de cuenta. La tienda no tiene registro ni cuenta de usuario, así que no puedes gestionar eso aquí. Si necesitas ayuda, puedes contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. ¿Te gustaría que te oriente sobre cómo comunicarte con ellos?\"}"
+  },
+  {
+    "id": "bx-switch_account-102",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para usar la cuenta {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a gestionar tu cuenta, ya que no tenemos registro ni inicio de sesión en línea. Si necesitas ayuda con tu cuenta, te recomiendo contactar directamente a nuestro equipo de atención al cliente al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estarán atentos para orientarte. ¿Te gustaría que te ayude a verificar los datos de contacto?\"}"
+  },
+  {
+    "id": "bx-switch_account-109",
+    "problemas": [
+      "placeholder"
+    ],
+    "salida": "{\"instruction\": \"necesito ayuda para usar el perfil {{Account Type}}\", \"response\": \"Hola, por este chat no puedo ayudarte a gestionar tu perfil o cambiar de cuenta. Si necesitas asistencia con tu cuenta, te recomiendo contactarnos al (044) 555-0123 o por correo a soporte@comprafacil.pe, de lunes a sábado de 9:00 a 19:00. Estaremos encantados de ayudarte. ¿Te gustaría que te oriente con algún detalle específico?\"}"
+  }
+]

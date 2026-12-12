@@ -47,3 +47,18 @@ def test_monto_inventado():
     assert "monto_inventado" in validar_ejemplo(r)
     r["response"] = r["response"].replace("120.50", "99.90")
     assert "monto_inventado" not in validar_ejemplo(r)
+
+
+def test_ejecutar_trae_preview_previo():
+    for e in sint.generar_escenarios(seed=42):
+        if e["tipo"] == "ejecutar":
+            assert e["preview_result"]["name"] in ("preview_cancel", "preview_refund")
+            d = e["preview_result"]["data"]
+            assert d.get("cancelable") or d.get("eligible")
+
+
+def test_confirmacion_no_dice_que_ya_se_hizo():
+    e = next(x for x in sint.generar_escenarios(seed=42) if x["tipo"] == "ejecutar")
+    out = {"user": f"quiero cancelar {e['codigo']} {e['email']}", "confirmacion": "He solicitado la cancelación. ¿Confirmas con sí?",
+           "response": "Listo, tu pedido fue cancelado."}
+    assert "confirmacion_prematura" in sint._valido(e, out)
