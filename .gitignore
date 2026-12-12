@@ -1,0 +1,24 @@
+# Secretos
+.env
+.env.*
+!.env.example
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Node
+node_modules/
+.next/
+.vercel/
+# Modelos y datos pesados
+*.gguf
+*.safetensors
+*.bin
+training/outputs/
+training/data/raw/
+wandb/
+# Sistema
+.DS_Store
+Thumbs.db
