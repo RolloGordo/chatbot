@@ -1,0 +1,54 @@
+from datetime import datetime, timedelta
+from decimal import Decimal
+from zoneinfo import ZoneInfo
+
+from app.domain import Order
+from app import policies
+
+LIMA = ZoneInfo("America/Lima")
+NOW = datetime(2026, 12, 12, 10, 0, tzinfo=LIMA)
+
+
+def _order(status, total="100.00", paid=True, delivered_days=None):
+    return Order(
+        id="o1", code="CF-1001", customer_name="Ana", email="a@x.pe",
+        status=status, total=Decimal(total), paid=paid, created_at=NOW - timedelta(days=20),
+        delivered_at=(NOW - timedelta(days=delivered_days)) if delivered_days is not None else None,
+    )
+
+
+def test_cancel_fee_pagado_es_cero():
+    assert policies.cancel_fee(_order("pagado")) == Decimal("0.00")
+
+
+def test_cancel_fee_preparando_minimo_5():
+    assert policies.cancel_fee(_order("preparando", "60.00")) == Decimal("5.00")
+
+
+def test_cancel_fee_preparando_5_por_ciento():
+    assert policies.cancel_fee(_order("preparando", "300.00")) == Decimal("15.00")
+
+
+def test_cancel_fee_enviado_no_cancelable():
+    assert policies.cancel_fee(_order("enviado")) is None
+    assert policies.cancel_fee(_order("cancelado")) is None
+
+
+def test_refund_entregado_en_plazo():
+    ok, _ = policies.refund_eligible(_order("entregado", delivered_days=3), NOW)
+    assert ok is True
+
+
+def test_refund_fuera_de_plazo():
+    assert policies.refund_eligible(_order("entregado", delivered_days=12), NOW) == (False, "fuera_de_plazo")
+
+
+def test_refund_cancelado_pagado():
+    assert policies.refund_eligible(_order("cancelado", paid=True), NOW)[0] is True
+    assert policies.refund_eligible(_order("cancelado", paid=False), NOW) == (False, "sin_pago")
+
+
+def test_refund_amount_descuenta_cargo_de_cancelacion():
+    o = _order("cancelado", "300.00")
+    o.cancel_fee = Decimal("15.00")
+    assert policies.refund_amount(o) == Decimal("285.00")
