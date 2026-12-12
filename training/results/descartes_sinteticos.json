@@ -1,12 +1,35 @@
 [
   {
     "intent": "cancel_order",
-    "caso": "ejecutado",
+    "caso": "ya_cancelado",
     "problemas": [
-      "monto_inventado",
       "falta_email"
     ],
-    "salida": "{\n  \"user\": \"Hola, quiero cancelar mi pedido CF-9151, que está en estado pagado. ¿Se puede hacer?\",\n  \"confirmacion\": \"Sí, confirmo que tu pedido CF-9151 será cancelado. Se aplicará un cargo por cancelación de S/ 13.48, y el reembolso se hará en un plazo de 5 a 7 días hábiles. ¿Confirmas con 'sí'?\",\n  \"response\": \"Ok, Diego. Tu pedido CF-9151 ya fue cancelado con éxito. Se descontó S/ 13.48 por el cargo de cancelación. El reembolso de S/ 256.02 se procesará en 5 a 7 días hábiles. ¡Gracias por tu confianza en CompraFácil Trujillo!\"\n}"
+    "salida": "{\"user\": \"Hola, quiero cancelar el pedido CF-1672, pero me sale que ya está cancelado. ¿Esto es cierto?\", \"response\": \"Hola Óscar, sí, tu pedido CF-1672 ya está marcado como cancelado. El monto total de S/ 59.90 no tendrá cargo por cancelación porque ya fue procesado. Si necesitas algo más, como una devolución, solo dime y te ayudo.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-6713, que ya está enviado. ¿Se puede hacer?\", \"response\": \"Hola Patricia, lamento informarte que tu pedido CF-6713 ya fue enviado el 05 de diciembre y, según nuestras políticas, ya no se puede cancelar. Sin embargo, puedes solicitar una devolución una vez lo recibas. ¿Te gustaría que te oriente sobre cómo hacerlo?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar el pedido CF-7574 que me llegó hace unos días. ¿Se puede hacer?\", \"response\": \"Hola Diego, el pedido CF-7574 ya fue entregado el 06 de diciembre, por eso no se puede cancelar. Pero puedes solicitar una devolución si necesitas. ¿Te gustaría hacerlo?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "monto_inventado"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-8954, correo diego.castillo80@yahoo.es\",\n  \"confirmacion\": \"Voy a cancelar tu pedido CF-8954, que está en preparación. Se te cobrará una tarifa de cancelación de S/ 37.39. ¿Confirmas que deseas proceder con la cancelación? Responde 'sí'.\",\n  \"response\": \"Perfecto, Diego. Tu pedido CF-8954 ha sido cancelado con éxito. Se te descontará S/ 37.39 como tarifa de cancelación. El reembolso del monto restante (S/ 710.31) se procesará en 5 a 7 días hábiles. Te avisaremos cuando esté listo. ¡Gracias por tu confianza en CompraFácil Trujillo!\"\n}\n```"
   },
   {
     "intent": "cancel_order",
@@ -14,6 +37,286 @@
     "problemas": [
       "falta_email"
     ],
-    "salida": "{\"user\": \"Hola, quiero cancelar el pedido CF-2228 que hice el 9 de diciembre. Ya pagué, pero ya no lo necesito. ¿Puedes ayudarme?\", \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-2228 (S/ 134.70). No hay cargo por cancelación. ¿Confirmas con 'sí'?\", \"response\": \"Listo, Martín. Tu pedido CF-2228 ha sido cancelado con éxito. No se aplicará ningún cargo. El reembolso de S/ 134.70 se procesará en 3 a 5 días hábiles. Te avisaré cuando esté disponible. ¿Necesitas algo más?\"}"
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-2871, que está en estado pendiente. Ya confirmé que quiero cancelarlo.\",\n  \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-2871, que tiene un monto total de S/ 214.60. Como está pendiente y pagado, no habrá cargo por cancelación. ¿Confirmas que deseas proceder con la cancelación? Responde 'sí'.\",\n  \"response\": \"Perfecto, Valeria. Tu pedido CF-2871 ha sido cancelado con éxito. No se aplicará ningún cargo, ya que estaba pendiente. El monto de S/ 214.60 será reembolsado a tu método de pago original. El proceso puede tardar de 5 a 10 días h"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ya_cancelado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar el pedido CF-5006, ya lo había intentado antes pero no sé si se hizo bien.\", \"response\": \"Hola Luis, revisé tu pedido CF-5006 y ya se encuentra en estado 'cancelado'. No hay ningún cargo por cancelación porque el pedido no estaba en preparación. El monto total de S/ 189.60 será reembolsado a tu cuenta. Si necesitas algo más, avísame.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-9916, que está en estado pendiente.\",\n  \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-9916 (S/ 328.60), que está pendiente y pagado. No habrá cargo por cancelación. ¿Confirmas que deseas proceder? Responde 'sí'.\",\n  \"response\": \"Perfecto, Carmen. Tu pedido CF-9916 ha sido cancelado con éxito. El monto total de S/ 328.60 será reembolsado a tu método de pago original. El proceso puede tardar de 5 a 10 días hábiles. ¡Gracias por usar CompraFácil Trujillo!\"\n}\n```"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-3374, por favor.\",\n  \"confirmacion\": \"Voy a cancelar tu pedido CF-3374 (S/ 119.90), que está pendiente y pagado. No hay cargo por cancelación. ¿Confirmas que deseas proceder? Responde 'sí'.\",\n  \"response\": \"¡Listo, Rosa! Tu pedido CF-3374 fue cancelado con éxito. No se aplicará ningún cargo. El monto de S/ 119.90 será reembolsado a tu método de pago original. El proceso puede tardar de 5 a 10 días hábiles. ¿Te gustaría que te avisemos cuando el reembolso se procese?\"\n}\n```"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-9755, que está en preparación. ¿Puedo hacerlo?\", \"response\": \"Hola Rosa, tu pedido CF-9755 está en preparación y se puede cancelar. Se aplicará un cargo de S/ 12.04 (5% del total). ¿Confirmas que deseas cancelarlo? Responde \\\"sí\\\" para proceder.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar el pedido CF-7154 que está en estado entregado, ¿es posible?\", \"response\": \"Hola Renzo, lamento informarte que el pedido CF-7154 ya fue entregado, por lo tanto no se puede cancelar. Sin embargo, si deseas, puedes solicitar una devolución del producto. ¿Te gustaría proceder con eso?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-5914, que está en estado pagado.\",\n  \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-5914, que tiene un total de S/ 64.80. Como está en estado pagado y aún no ha sido enviado, no se aplicará ningún cargo por cancelación. ¿Confirmas que deseas proceder con la cancelación? Responde 'sí'.\",\n  \"response\": \"Perfecto, Carmen. Tu pedido CF-5914 ha sido cancelado con éxito. No se aplicará ningún cargo, ya que estaba en estado pagado y no había sido enviado. El monto de S/ 64.80 será reembolsado a tu método de pago original. Te avisaremos cuando"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-7261, que está en preparación. ¿Puedo hacerlo?\", \"response\": \"Hola Carmen, sí, tu pedido CF-7261 se puede cancelar. Se te descontará un cargo de S/ 21.90 por cancelación. ¿Confirmas que deseas cancelarlo? Responde 'sí' para proceder.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "monto_inventado",
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Hola, quiero cancelar mi pedido CF-9151, que está en preparación. ¿Puedes ayudarme?\",\n  \"confirmacion\": \"Voy a cancelar tu pedido CF-9151 (total S/ 269.50) que está en estado 'preparando'. Se aplicará una tarifa de cancelación de S/ 13.48. ¿Confirmas que deseas proceder? Responde 'sí' para confirmar.\",\n  \"response\": \"Listo, Diego. Tu pedido CF-9151 ha sido cancelado con éxito. Se descontará S/ 13.48 como tarifa de cancelación. El reembolso de S/ 256.02 se procesará en los próximos 5 días hábiles. Te avisaremos por correo cuando esté disponible. ¿Te ayudó? 😊\"\n}\n```"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-3319, que ya llegó. ¿Se puede?\", \"response\": \"Hola Patricia, lamento informarte que tu pedido CF-3319 ya fue entregado el 03 de diciembre, así que no se puede cancelar. Sin embargo, si no estás satisfecha con los productos, puedes solicitar una devolución. ¿Te gustaría hacerlo?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "monto_inventado",
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-6387, porfa.\",\n  \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-6387 (S/ 39.90), con un cargo de S/ 5.00 por cancelación. ¿Confirmas con 'sí'?\",\n  \"response\": \"¡Listo, Lucía! Tu pedido CF-6387 ha sido cancelado con éxito. Se te descontará S/ 5.00 por el cargo de cancelación. El reembolso de S/ 34.90 se procesará en 3-5 días hábiles. Si necesitas algo más, aquí estoy.\"\n}\n```"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-1435, que ya está enviado. ¿Se puede?\", \"response\": \"Hola Diego, lamento informarte que tu pedido CF-1435 ya fue enviado el 09/12 y, según nuestras políticas, ya no se puede cancelar. El cargo por cancelación aplica solo si está en preparación. Como ya está en tránsito, no se puede anular. Si necesitas devolverlo, puedes solicitarlo. ¿Te ayudo con eso?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-2781, que está en preparación. ¿Puedo hacerlo?\", \"response\": \"Hola Valeria, sí, puedes cancelar tu pedido CF-2781 que está en preparación. Se te cobrará un cargo de S/ 11.74 por cancelación. ¿Confirmas que deseas proceder con la cancelación? Responde \\\"sí\\\" si está bien.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-8061, que ya fue entregado. ¿Se puede hacer?\", \"response\": \"Hola Luis, lo siento pero el pedido CF-8061 ya fue entregado el 04 de diciembre, así que no se puede cancelar. Sin embargo, si no estás satisfecho con los productos, puedes solicitar una devolución. ¿Te gustaría hacerlo?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-3015, que está en estado pendiente. ¿Puedes hacerlo?\",\n  \"confirmacion\": \"Voy a cancelar tu pedido CF-3015 (Lámpara de velador, S/ 64.90) con cargo de S/ 0.00. ¿Confirmas con 'sí'?\",\n  \"response\": \"¡Claro, Lucía! Tu pedido CF-3015 ha sido cancelado con éxito. No se aplicará ningún cargo. El monto de S/ 64.90 será reembolsado a tu método de pago original. El proceso puede tardar de 5 a 10 días hábiles. ¿Te gustaría que te avisemos cuando el reembolso se procese?\"\n}\n```"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-3968, que ya está enviado. ¿Se puede hacer?\", \"response\": \"Hola Patricia, lamento informarte que tu pedido CF-3968 ya fue enviado el 05 de diciembre y, según nuestras políticas, ya no se puede cancelar. Sin embargo, puedes solicitar una devolución una vez lo recibas. ¿Te gustaría que te oriente sobre cómo hacerlo?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-5653, que está en preparación. ¿Puedo hacerlo?\", \"response\": \"Hola Lucía, sí, tu pedido CF-5653 puede cancelarse. Se aplicará una tarifa de S/ 19.90 por cancelar mientras está en preparación. ¿Confirmas que deseas cancelarlo? Responde \\\"sí\\\" para proceder.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "no_cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-3129, que ya está enviado. ¿Se puede?\", \"response\": \"Hola Carmen, lamento informarte que tu pedido CF-3129 ya fue enviado el 07/12/2026, por lo que no se puede cancelar. Sin embargo, puedes solicitar una devolución una vez lo recibas. ¿Te gustaría que te oriente sobre cómo hacerlo?\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "monto_inventado",
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-8551, que está en preparación.\",\n  \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-8551, que está en preparación. Se te cargará una tarifa de cancelación de S/ 28.40. ¿Confirmas que deseas proceder con la cancelación? Responde 'sí'.\",\n  \"response\": \"Perfecto, Lucía. Tu pedido CF-8551 ha sido cancelado con éxito. Se te descontará S/ 28.40 como tarifa de cancelación. El reembolso del monto restante (S/ 539.50) se procesará en 5 a 7 días hábiles. Gracias por tu confianza en CompraFácil Trujillo.\"\n}\n```"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-9577, que está en preparación. ¿Puedo hacerlo?\", \"response\": \"Hola Luis, sí puedes cancelar tu pedido CF-9577. Se aplicará un cargo de S/ 5.99 por cancelación. ¿Confirmas que deseas proceder con la cancelación? Responde \\\"sí\\\" para confirmar.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "cancelable",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-6414, que está en preparación. ¿Puedo hacerlo?\", \"response\": \"Hola Rosa, sí puedes cancelar tu pedido CF-6414. Se aplicará un cargo de S/ 23.90 por cancelar mientras está en preparación. ¿Confirmas que deseas cancelarlo? Responde 'sí' si está bien.\"}"
+  },
+  {
+    "intent": "cancel_order",
+    "caso": "ejecutado",
+    "problemas": [
+      "monto_inventado"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero cancelar mi pedido CF-4522, correo diego.castillo17@gmail.com\",\n  \"confirmacion\": \"Estoy a punto de cancelar tu pedido CF-4522 (S/ 517.70) que está en estado 'preparando'. Se aplicará una tarifa de cancelación de S/ 25.89. ¿Confirmas con 'sí'?\",\n  \"response\": \"Perfecto, Diego. Tu pedido CF-4522 ha sido cancelado con éxito. Se descontará S/ 25.89 como tarifa de cancelación. El reembolso del monto restante (S/ 491.81) se procesará en 3-5 días hábiles. ¡Gracias por avisar!\"\n}\n```"
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "caso": "encontrado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero saber si hay cargo por cancelar mi pedido CF-8625\", \"response\": \"Hola Diego, tu pedido CF-8625 está en estado 'preparando' y sí tiene un cargo por cancelación de S/ 9.58, que es el 5% del total (S/ 191.50), con un mínimo de S/ 5.00. Si deseas cancelarlo, responde 'sí' y confirmo la acción.\"}"
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "caso": "encontrado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero saber si hay cargo por cancelar mi pedido CF-5579\", \"response\": \"Hola Óscar, tu pedido CF-5579 está en estado 'preparando' y sí se puede cancelar. El cargo por cancelación es del 5% del total, que sería S/ 15.98. ¿Confirmas que deseas cancelarlo? Responde 'sí' si estás de acuerdo.\"}"
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "caso": "encontrado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-8655, ¿hay costo?\", \"response\": \"Hola Renzo, tu pedido CF-8655 está en preparación, así que sí aplica un cargo por cancelación de S/ 5.00. Si confirmas, se te descontará este monto. ¿Quieres proceder? Responde \\\"sí\\\" si estás de acuerdo.\"}"
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "caso": "encontrado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero saber si hay cargo por cancelar mi pedido CF-7297, que está en estado 'preparando'.\", \"response\": \"Hola Diego, tu pedido CF-7297 está en preparación, así que sí hay un cargo por cancelación: S/ 24.73 (5% del total, con mínimo de S/ 5.00). Si confirmas, te lo descontamos y cancelamos el pedido. ¿Quieres proceder? Responde 'sí' si estás de acuerdo.\"}"
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "caso": "encontrado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero cancelar mi pedido CF-7881, ¿hay costo?\", \"response\": \"Hola Lucía, tu pedido CF-7881 está en preparación, así que sí aplica un cargo por cancelación de S/ 5.00. ¿Confirmas que deseas cancelarlo? Responde 'sí' si estás de acuerdo.\"}"
+  },
+  {
+    "intent": "check_cancellation_fee",
+    "caso": "encontrado",
+    "problemas": [
+      "monto_inventado",
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero saber si hay costo por cancelar el pedido CF-1810 que está en camino\", \"response\": \"Hola Jorge, tu pedido CF-1810 ya fue enviado el 09/12/2026, así que ya no se puede cancelar sin costo. Como está en tránsito, el cargo por cancelación sería el 5% del total (S/ 7.45), con un mínimo de S/ 5.00. Si aún quieres cancelarlo, responde \\\"sí\\\" para confirmar la acción. Si prefieres esperar la entrega, también puedes solicitar una devolución después.\"}"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "ejecutado",
+    "problemas": [
+      "confirmacion_prematura",
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero el reembolso de mi pedido CF-7125, que ya está cancelado.\",\n  \"confirmacion\": \"Voy a solicitar el reembolso de S/ 502.60 por el pedido CF-7125, que ya fue cancelado y pagado. Se descontará el cargo por cancelación de S/ 5.00. ¿Confirma que desea proceder con el reembolso? Responda 'sí'.\",\n  \"response\": \"Perfecto, Rosa. Ya solicitamos tu reembolso de S/ 502.60 para el pedido CF-7125. El código de seguimiento es RF-3001. El abono se hará en 5 a 7 días hábiles desde la aprobación, al mismo medio de pago. ¡Gracias por tu paciencia!\"\n}\n```"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "ejecutado",
+    "problemas": [
+      "confirmacion_prematura",
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Hola, quiero el reembolso del pedido CF-3287 que ya llegó. Ya me confirmaste que era posible, así que hazlo, por favor.\",\n  \"confirmacion\": \"Voy a solicitar el reembolso de S/ 288.90 para el pedido CF-3287, que ya fue entregado. El monto se devolverá al mismo medio de pago en 5 a 7 días hábiles desde la aprobación. ¿Confirmas que deseas proceder? Responde 'sí'.\",\n  \"response\": \"Listo, Lucía. Ya solicitamos tu reembolso de S/ 288.90 para el pedido CF-3287. El código de seguimiento es RF-3001. El abono se hará en 5 a 7 días hábiles desde la aprobación. Te avisamos por correo"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "ejecutado",
+    "problemas": [
+      "confirmacion_prematura",
+      "falta_email"
+    ],
+    "salida": "{\n  \"user\": \"Hola, quiero el reembolso de mi pedido CF-8505, que ya llegó. Porfa, avísame si se puede hacer.\",\n  \"confirmacion\": \"Voy a solicitar el reembolso de S/ 234.60 por tu pedido CF-8505, que ya fue entregado. ¿Confirmas con 'sí'?\",\n  \"response\": \"¡Listo, Martín! Ya solicitamos tu reembolso de S/ 234.60 con el código RF-3001. El abono se hará en 5 a 7 días hábiles desde la aprobación, al mismo medio de pago. Te avisamos por correo cuando esté listo. ¡Gracias por tu paciencia!\"\n}"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "ejecutado",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Quiero el reembolso de mi pedido CF-2690, por favor.\",\n  \"confirmacion\": \"Estoy a punto de solicitar el reembolso de S/ 464.50 por el pedido CF-2690 cancelado. ¿Confirma que desea proceder con esta acción? Responda 'sí'.\",\n  \"response\": \"Perfecto, Patricia. Ya se solicitó el reembolso de S/ 464.50 para tu pedido CF-2690. El código de seguimiento es RF-3001. El abono se hará en 5 a 7 días hábiles desde la aprobación, al mismo medio de pago. ¡Gracias por tu paciencia!\"\n}\n```"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "fuera_de_plazo",
+    "problemas": [
+      "falta_email"
+    ],
+    "salida": "{\"user\": \"Hola, quiero solicitar un reembolso por el pedido CF-4403 que me llegó el 12 de noviembre. ¿Puedo hacerlo?\", \"response\": \"Hola Óscar, el pedido CF-4403 ya está fuera del plazo para reembolso (máximo 7 días después de la entrega). Como fue entregado el 12 de noviembre, ya no puedes solicitarlo. Si necesitas ayuda con otra consulta, dime.\"}"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "ejecutado",
+    "problemas": [
+      "confirmacion_prematura"
+    ],
+    "salida": "{\n  \"user\": \"Hola, quiero el reembolso de mi pedido CF-1198, correo lucia.flores15@yahoo.es\",\n  \"confirmacion\": \"Voy a solicitar el reembolso de S/ 363.80 por el pedido CF-1198, que ya fue entregado. ¿Confirmas que deseas proceder con esta acción? Responde 'sí'.\",\n  \"response\": \"¡Listo, Lucía! Ya solicitamos tu reembolso de S/ 363.80 para el pedido CF-1198. Tu código de reembolso es RF-3001. El abono se hará en 5 a 7 días hábiles desde la aprobación, al mismo medio de pago. Te avisaremos cuando esté listo. ¡Gracias por tu paciencia!\"\n}"
+  },
+  {
+    "intent": "get_refund",
+    "caso": "ejecutado",
+    "problemas": [
+      "confirmacion_prematura",
+      "falta_email"
+    ],
+    "salida": "```json\n{\n  \"user\": \"Hola, quiero el reembolso del pedido CF-6254 que ya llegó. Ya me confirmaste los datos, ok, hazlo.\",\n  \"confirmacion\": \"Voy a solicitar el reembolso de S/ 279.50 por el pedido CF-6254, que ya fue entregado. ¿Confirmas que quieres proceder con esta acción? Responde 'sí'.\",\n  \"response\": \"Listo, Rosa. Ya solicitamos el reembolso de S/ 279.50 para tu pedido CF-6254. El código del reembolso es RF-3001. El abono se hará en 5 a 7 días hábiles desde la aprobación, al mismo medio de pago. ¡Gracias por tu paciencia!\"\n}\n```"
   }
 ]

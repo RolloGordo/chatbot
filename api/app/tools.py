@@ -66,8 +66,12 @@ def do_cancel(repo: Repo, code: str, email: str, reason: str) -> ToolResult:
     if fee is None:
         return ToolResult("do_cancel", False, {"found": True, "order": _order_view(o), "motivo": "no_cancelable"})
     o = repo.set_order_cancelled(o.id, fee, reason)
+    reembolso = {"posible": o.paid}
+    if o.paid:
+        reembolso |= {"monto": policies.refund_amount(o),
+                      "como": "el cliente debe solicitarlo (por este chat o atención humana)"}
     return ToolResult("do_cancel", True, {"found": True, "cancelled": True, "order": _order_view(o), "fee": fee,
-                                          "reembolso_posible": o.paid})
+                                          "reembolso": reembolso})
 
 
 def preview_refund(repo: Repo, code: str, email: str, now: datetime) -> ToolResult:

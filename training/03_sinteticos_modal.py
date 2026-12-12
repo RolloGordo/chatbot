@@ -26,7 +26,7 @@ from app import tools  # noqa: E402
 from app.domain import Order, OrderItem, Refund  # noqa: E402
 from app.policies import POLICY_DOCS, policies_for_intent  # noqa: E402
 from app.prompt import build_context_block, build_messages  # noqa: E402
-from app.repo import MemoryRepo  # noqa: E402
+from app.repo import MemoryRepo, normalizar  # noqa: E402
 from app.seed_data import seed  # noqa: E402
 from vllm_batch import Generador, app, parsear_json  # noqa: E402,F401
 
@@ -47,7 +47,7 @@ _PRODUCTS = seed(NOW)[0]
 
 def _cliente(rng):
     n, a = rng.choice(NOMBRES)
-    email = f"{n.lower().replace('ó', 'o').replace('í', 'i')}.{a.lower().replace('í', 'i').replace('á', 'a')}{rng.randint(1, 99)}@{rng.choice(DOMINIOS)}"
+    email = f"{normalizar(n)}.{normalizar(a)}{rng.randint(1, 99)}@{rng.choice(DOMINIOS)}"
     return f"{n} {a}", email
 
 

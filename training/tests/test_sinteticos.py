@@ -62,3 +62,10 @@ def test_confirmacion_no_dice_que_ya_se_hizo():
     out = {"user": f"quiero cancelar {e['codigo']} {e['email']}", "confirmacion": "He solicitado la cancelación. ¿Confirmas con sí?",
            "response": "Listo, tu pedido fue cancelado."}
     assert "confirmacion_prematura" in sint._valido(e, out)
+
+
+def test_correos_sin_tildes():
+    import re
+    for e in sint.generar_escenarios(seed=42):
+        if e["email"]:
+            assert re.fullmatch(r"[a-z0-9.]+@[a-z.]+", e["email"]), e["email"]

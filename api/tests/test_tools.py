@@ -43,6 +43,8 @@ def test_do_cancel_no_cancelable(repo):
 def test_do_cancel_ok(repo):
     r = tools.do_cancel(repo, "CF-1003", "demo2@comprafacil.pe", "cliente")
     assert r.ok and r.data["order"]["status"] == "cancelado"
+    assert r.to_dict()["data"]["reembolso"] == {"posible": True, "monto": "129.90",
+                                               "como": "el cliente debe solicitarlo (por este chat o atención humana)"}
     assert repo.get_order("CF-1003").status == "cancelado"
 
 
