@@ -186,8 +186,7 @@ export default function Proyecto() {
         </ul>
         {Object.keys(fotos).length > 0 && (
           <p className="pt-6 text-[13px] leading-relaxed text-grafito">
-            Fotos de producto de{" "}
-            <a href="https://www.pexels.com" target="_blank" rel="noreferrer" className="underline underline-offset-2">Pexels</a>:{" "}
+            Fotos de producto de {Object.values(fotos as Record<string, { fuente?: string }>)[0]?.fuente === "pexels" ? "Pexels" : "Pixabay"}:{" "}
             {[...new Set(Object.values(fotos as Record<string, { autor: string }>).map((f) => f.autor))].join(", ")}.
           </p>
         )}

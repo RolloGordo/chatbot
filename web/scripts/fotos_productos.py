@@ -1,10 +1,10 @@
-"""Descarga fotos de producto desde la API oficial de Pexels (licencia Pexels: uso comercial gratuito).
+"""Descarga fotos de producto desde la API oficial de Pixabay o de Pexels (ambas: uso comercial gratuito).
 
 Uso:
-  python web/scripts/fotos_pexels.py candidatas     # hojas de contacto en web/scripts/_candidatas/ para elegir
-  python web/scripts/fotos_pexels.py descargar      # descarga la elección de ELEGIDAS (o la 1.ª candidata)
+  python web/scripts/fotos_productos.py candidatas     # hojas de contacto en web/scripts/_candidatas/ para elegir
+  python web/scripts/fotos_productos.py descargar      # descarga la elección de ELEGIDAS (o la 1.ª candidata)
 
-Lee PEXELS_API_KEY de .env. Guarda web/public/productos/<slug>.jpg (1600 px, recorte cuadrado)
+Lee PIXABAY_API_KEY (preferida) o PEXELS_API_KEY de .env. Pixabay no permite enlazar sus imágenes: se descargan. Guarda web/public/productos/<slug>.jpg (recorte cuadrado, hasta 1600 px)
 y web/content/fotos.json con el crédito de cada foto. next/image genera las demás escalas.
 """
 from __future__ import annotations
@@ -55,17 +55,34 @@ CONSULTAS = {
 ELEGIDAS: dict[str, int] = {}
 
 
-def clave() -> str:
+def leer_env() -> dict[str, str]:
+    env = dict(os.environ)
     for linea in (RAIZ / ".env").read_text(encoding="utf-8").splitlines():
-        if linea.startswith("PEXELS_API_KEY="):
-            return linea.split("=", 1)[1].strip()
-    return os.environ["PEXELS_API_KEY"]
+        if "=" in linea and not linea.startswith("#"):
+            k, v = linea.split("=", 1)
+            env[k.strip()] = v.strip()
+    return env
+
+
+ENV = leer_env()
+PROVEEDOR = "pixabay" if ENV.get("PIXABAY_API_KEY") else "pexels"
+
+
+def normalizar(f: dict) -> dict:
+    """Formato común: miniatura, original, autor, página y descripción."""
+    if PROVEEDOR == "pixabay":
+        return {"mini": f["webformatURL"], "grande": f["largeImageURL"], "autor": f["user"], "url": f["pageURL"], "alt": f.get("tags", ""), "color": None}
+    return {"mini": f["src"]["medium"], "grande": f["src"]["original"], "autor": f["photographer"], "url": f["url"], "alt": f.get("alt", ""), "color": f.get("avg_color")}
 
 
 def buscar(cli: httpx.Client, q: str) -> list[dict]:
-    r = cli.get("https://api.pexels.com/v1/search", params={"query": q, "per_page": 12, "orientation": "square"})
+    if PROVEEDOR == "pixabay":
+        r = cli.get("https://pixabay.com/api/", params={"key": ENV["PIXABAY_API_KEY"], "q": q, "image_type": "photo", "per_page": 12, "safesearch": "true"})
+        r.raise_for_status()
+        return [normalizar(f) for f in r.json()["hits"]]
+    r = cli.get("https://api.pexels.com/v1/search", params={"query": q, "per_page": 12, "orientation": "square"}, headers={"Authorization": ENV["PEXELS_API_KEY"]})
     r.raise_for_status()
-    return r.json()["photos"]
+    return [normalizar(f) for f in r.json()["photos"]]
 
 
 def candidatas(cli: httpx.Client) -> None:
@@ -77,7 +94,7 @@ def candidatas(cli: httpx.Client) -> None:
         hoja = Image.new("RGB", (4 * 260, 3 * 280), "white")
         d = ImageDraw.Draw(hoja)
         for i, f in enumerate(fotos):
-            im = Image.open(io.BytesIO(cli.get(f["src"]["medium"]).content)).convert("RGB")
+            im = Image.open(io.BytesIO(cli.get(f["mini"]).content)).convert("RGB")
             im.thumbnail((250, 250))
             hoja.paste(im, ((i % 4) * 260 + 5, (i // 4) * 280 + 5))
             d.text(((i % 4) * 260 + 5, (i // 4) * 280 + 258), str(i), fill="black")
@@ -92,17 +109,20 @@ def descargar(cli: httpx.Client) -> None:
     manifiesto = {}
     for slug, fotos in todo.items():
         f = fotos[ELEGIDAS.get(slug, 0)]
-        im = Image.open(io.BytesIO(cli.get(f["src"]["original"]).content)).convert("RGB")
+        im = Image.open(io.BytesIO(cli.get(f["grande"]).content)).convert("RGB")
         lado = min(im.size)
         x, y = (im.width - lado) // 2, (im.height - lado) // 2
-        im = im.crop((x, y, x + lado, y + lado)).resize((1600, 1600), Image.LANCZOS)
+        im = im.crop((x, y, x + lado, y + lado))
+        if lado > 1600:
+            im = im.resize((1600, 1600), Image.LANCZOS)
         im.save(SALIDA / f"{slug}.jpg", quality=84, optimize=True, progressive=True)
         manifiesto[slug] = {
             "src": f"/productos/{slug}.jpg",
-            "alt": f.get("alt") or slug,
-            "autor": f["photographer"],
+            "alt": f["alt"] or slug,
+            "autor": f["autor"],
             "url": f["url"],
-            "color": f.get("avg_color"),
+            "color": f["color"],
+            "fuente": PROVEEDOR,
         }
         print("ok", slug)
     MANIFIESTO.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -110,5 +130,5 @@ def descargar(cli: httpx.Client) -> None:
 
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "candidatas"
-    with httpx.Client(timeout=60, follow_redirects=True, headers={"Authorization": clave()}) as c:
+    with httpx.Client(timeout=60, follow_redirects=True) as c:
         (candidatas if modo == "candidatas" else descargar)(c)
