@@ -45,7 +45,7 @@ para seguir instrucciones) porque cabe en una GPU T4 con QLoRA y sirve con baja 
 ## 5. Ajuste fino (QLoRA)
 Los pesos base se cargan en 4 bits (NF4) y se entrenan adaptadores LoRA de rango 16 (α = 32) en todas las
 proyecciones de atención y MLP. La pérdida se calcula solo sobre los tokens de las respuestas del asistente.
-Hiperparámetros: lr 2·10⁻⁴ con coseno y 5 % de warmup, batch efectivo 16, 2 épocas, secuencia máxima 1.536 y
+Hiperparámetros: lr 2·10⁻⁴ con coseno y 5 % de warmup, lote efectivo de 8 secuencias empaquetadas (4 × 2, según el registro de Unsloth), 2 épocas, secuencia máxima 1.536 y
 semilla 42. Se entrenó en Google Colab con una T4 durante 122 min (428 pasos), con un pico de VRAM de 10,4 GB.
 Pérdida final: train 0,336 (promedio de todo el entrenamiento), validación 0,250. La pérdida de validación bajó de
 0,419 (paso 50) a 0,250 (paso 428) sin repuntar, por lo que no hay señales de sobreajuste. Las curvas están en W&B
